@@ -167,6 +167,7 @@
   .cell:nth-child(4n+4) { background: var(--c8-fill); border-left-color: var(--c8); }
   .cell:nth-child(4n+4) .cell-label { color: var(--c8-ink); }
   .cell p { margin: 0; font-size: 15px; line-height: 1.65; }
+  .cell .cell-link { display: inline-block; margin-top: var(--space-4); font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
 
   .posts { display: grid; max-width: 46em; }
   .post { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-4) var(--space-8); padding: var(--space-6) 0; border-top: 2px solid var(--c1); color: var(--fg); }
@@ -284,6 +285,9 @@
         <div class="cell">
           <p class="cell-label">{{ entry.label }}</p>
           <p>{{ entry.text }}</p>
+          {%- if entry.href %}
+          <a class="cell-link" href="{{ entry.href }}" target="_blank" rel="noopener">{{ entry.link_label | default(entry.href) }} &rarr;</a>
+          {%- endif %}
         </div>
         {%- endfor %}
       </div>

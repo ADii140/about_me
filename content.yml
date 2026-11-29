@@ -44,6 +44,10 @@ lately_heading: "now.feed"
 lately:
   - { label: "reading", text: "Dune. God Emperor did nothing wrong." }
   - { label: "learning", text: "Python, properly this time — building small things I can actually put on the internet." }
+  - label: "building"
+    text: "Plan Visualizer — drop in a terraform plan as JSON and see what it changes: counts per action, before/after per attribute, tag-only noise collapsed, a Markdown summary for the PR. It all runs in your browser tab; the plan is never uploaded or stored."
+    href: "https://plan.devoops.pl"
+    link_label: "plan.devoops.pl"
   - { label: "gaming", text: "Assassin's Creed Black Flag Resynced — missed it first time round, catching up 13 years late. WoW is still the constant; everything else is what I play between patches." }
 
 hello_heading: "ping()"
