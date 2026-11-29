@@ -43,7 +43,7 @@ If the site lives at `username.github.io/repo-name`, set `base_url: "/repo-name/
 | `me` | `name`, `kicker`, `headline` (may contain `<em>…</em>` for the neon-glow words), `lede`, `actions` (list of `{label, href}`) |
 | `story_heading`, `story` | heading string + list of paragraphs |
 | `likes_heading`, `likes` | heading string + list of short strings (rendered as chips, alternating neon) |
-| `lately_heading`, `lately` | heading string + list of `{label, text}` |
+| `lately_heading`, `lately` | heading string + list of `{label, text}`, with optional `href` (+ `link_label`, defaults to the URL) rendered as a link under the text |
 | `hello_heading`, `hello_note` | heading string + a lead-in line |
 | `links` | list of `{label, value, href}` |
 | `base_url` | top-level key in `content.yml`, default `""` (see Publish) |

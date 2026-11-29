@@ -167,6 +167,7 @@
   .cell:nth-child(4n+4) { background: var(--c8-fill); border-left-color: var(--c8); }
   .cell:nth-child(4n+4) .cell-label { color: var(--c8-ink); }
   .cell p { margin: 0; font-size: 15px; line-height: 1.65; }
+  .cell .cell-link { display: inline-block; margin-top: var(--space-4); font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
 
   .posts { display: grid; max-width: 46em; }
   .post { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-4) var(--space-8); padding: var(--space-6) 0; border-top: 2px solid var(--c1); color: var(--fg); }
@@ -280,6 +281,11 @@
         <div class="cell">
           <p class="cell-label">learning</p>
           <p>Python, properly this time — building small things I can actually put on the internet.</p>
+        </div>
+        <div class="cell">
+          <p class="cell-label">building</p>
+          <p>Plan Visualizer — drop in a terraform plan as JSON and see what it changes: counts per action, before/after per attribute, tag-only noise collapsed, a Markdown summary for the PR. It all runs in your browser tab; the plan is never uploaded or stored.</p>
+          <a class="cell-link" href="https://plan.devoops.pl" target="_blank" rel="noopener">plan.devoops.pl &rarr;</a>
         </div>
         <div class="cell">
           <p class="cell-label">gaming</p>
