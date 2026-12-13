@@ -1,0 +1,183 @@
+# Privacy policy of the Android app Simply Car Garage (ADii140/car_helper), in English and Polish.
+# build.py renders each entry under `pages` to docs/<path>index.html with templates/policy.html.
+#
+# These URLs are in the Play listing and the app: never move or rename a `path`.
+# Keep the text in step with car_manager/assets/privacy_policy.md in car_helper, and
+# change `updated` whenever the meaning of either one changes. The contact address is the
+# one the home page already shows under ping().
+
+site_url: "https://me.devoops.pl/"
+updated: "2026-12-13"
+
+pages:
+  - lang: en
+    label: "english"
+    path: "simply-car-garage/privacy/"
+    app: "Simply Car Garage"
+    title: "Privacy Policy"
+    description: "Privacy policy of Simply Car Garage, an Android app that keeps all of its data on your phone and never connects to the internet."
+    home_label: "home"
+    theme_label: "Switch theme"
+    kicker: "> cat simply-car-garage/privacy.md"
+    headline: "Simply Car Garage: <em>privacy policy</em>"
+    lede: "Short version: everything you enter stays on your phone. The app has no account, no server and no internet access, and the developer never receives any of your data."
+    updated_label: "Last updated"
+    sections:
+      - id: overview
+        label: "overview"
+        heading: "Who we are and what this covers"
+        body:
+          - "Simply Car Garage (the <strong>app</strong>, application ID <code>io.github.adii140.scg</code>) is an Android app for keeping track of your cars: their service history, parts, maintenance reminders, odometer readings and expenses. It is a personal project developed by Adrian Kłosowski (<strong>we</strong>, <strong>the developer</strong>)."
+          - "This policy explains what happens to the information you put into the app. It applies to every version of the app, wherever you installed it from."
+      - id: collection
+        label: "collection"
+        heading: "Data we collect: none"
+        body:
+          - "We do not collect, receive, store, sell or share any personal data. The app has no user accounts, no analytics, no crash reporting, no advertising and no tracking of any kind, and it contains no third-party SDKs that do any of these."
+          - "The app does not have Android's internet permission (<code>android.permission.INTERNET</code>), so it cannot connect to the internet or to any server, ours or anyone else's. Even the app's fonts are built into it rather than downloaded."
+      - id: storage
+        label: "on-device"
+        heading: "Data stored on your device"
+        body:
+          - "Everything you enter is saved in a database in the app's private storage on your phone:"
+          - list:
+              - "vehicles (make, model, year, licence plate, VIN and your notes)"
+              - "service records, parts, maintenance reminders, odometer readings and expenses"
+              - "your settings, such as units, date format, theme, language and notification time"
+          - "This data is never uploaded to any cloud service and never shared with us or with third parties. Other apps cannot read it."
+      - id: backups
+        label: "backups"
+        heading: "Backups: export and import"
+        body:
+          - "You can export your cars to a backup file. The file is created on your phone, and you choose where it goes using Android's share menu: for example, save it to your files, send it to yourself, or put it on a cloud drive you use. The app never sends a backup anywhere on its own. Once you share the file, it is handled by the app or service you chose, under that service's own terms."
+          - "Importing reads a backup file that you pick on your phone. Nothing is downloaded."
+          - "Separately, if you have turned on Android's own device backup, Android may include the app's data in the backup it keeps for you in your Google account, or copy it when you move to a new phone. That is a feature of your phone, controlled in its settings; we have no access to it."
+      - id: camera
+        label: "camera"
+        heading: "Camera: scanning your registration certificate"
+        body:
+          - "When you add a car, you can scan the code on a Polish registration certificate (dowód rejestracyjny) instead of typing its details. The app asks for camera access the first time you do this. You can refuse and type the details yourself; everything else works without the camera."
+          - "The code is read on your phone. No picture is saved, and nothing is sent anywhere. The code also contains the owner's name, PESEL or REGON number and address: the app ignores them and only fills in the make, model, year, licence plate and VIN, which you check before saving."
+      - id: notifications
+        label: "notifications"
+        heading: "Notifications"
+        body:
+          - "Maintenance reminders and the optional daily summary are local notifications. They are scheduled and shown by your phone itself; no data leaves the phone to create them and no push-notification service is used. The app asks for permission to show notifications, and it is allowed to start when the phone restarts only so that it can schedule your reminders again."
+      - id: permissions
+        label: "permissions"
+        heading: "Permissions the app uses"
+        body:
+          - list:
+              - "<strong>Camera</strong> (optional): to scan a registration certificate, as described above."
+              - "<strong>Notifications</strong>: to show your maintenance reminders."
+              - "<strong>Run at startup</strong>: to schedule your reminders again after the phone restarts."
+          - "The app does not ask for internet access, location, contacts, microphone or access to your photos and files. Backup files are opened and saved only through Android's own file picker and share menu, where you choose the file."
+      - id: control
+        label: "your-data"
+        heading: "Your control over your data"
+        body:
+          - "Because your data never leaves your phone unless you export it, you are in control of it at all times. You can edit or delete any entry in the app."
+          - "To delete everything, use <strong>Settings → Clear Cache</strong>, which permanently deletes all vehicles, service records, parts and reminders (your display preferences are kept), or uninstall the app, which removes all of its data. Backup files you exported stay wherever you saved or sent them; delete them there."
+          - "We hold no data about you, so there is nothing for us to access, correct, hand over or delete on request. If you have a question about this, contact us below."
+      - id: children
+        label: "children"
+        heading: "Children"
+        body:
+          - "The app is not directed at children. It collects no data from anyone, including children."
+      - id: changes
+        label: "changes"
+        heading: "Changes to this policy"
+        body:
+          - "If a future version of the app handles data differently, this page will be updated before that version is released, and the date at the top will change."
+      - id: contact
+        label: "contact"
+        heading: "Contact"
+        body:
+          - "Questions about this policy or the app: <a href=\"mailto:adrian@devoops.pl\">adrian@devoops.pl</a>."
+          - "This policy is also available <a href=\"pl/\" hreflang=\"pl\" lang=\"pl\">in Polish (po polsku)</a>."
+
+  - lang: pl
+    label: "polski"
+    path: "simply-car-garage/privacy/pl/"
+    app: "Simply Car Garage"
+    title: "Polityka prywatności"
+    description: "Polityka prywatności Simply Car Garage, aplikacji na Androida, która przechowuje wszystkie dane na telefonie i nigdy nie łączy się z internetem."
+    home_label: "start"
+    theme_label: "Zmień motyw"
+    kicker: "> cat simply-car-garage/prywatnosc.md"
+    headline: "Simply Car Garage: <em>polityka prywatności</em>"
+    lede: "W skrócie: wszystko, co wpiszesz, zostaje na Twoim telefonie. Aplikacja nie ma konta, serwera ani dostępu do internetu, a jej autor nigdy nie otrzymuje Twoich danych."
+    updated_label: "Ostatnia aktualizacja"
+    sections:
+      - id: overview
+        label: "wstęp"
+        heading: "Kim jesteśmy i czego dotyczy ta polityka"
+        body:
+          - "Simply Car Garage (<strong>aplikacja</strong>, identyfikator <code>io.github.adii140.scg</code>) to aplikacja na Androida do prowadzenia dokumentacji samochodów: historii serwisowej, części, przypomnień o przeglądach, stanów licznika i wydatków. To prywatny projekt, którego autorem jest Adrian Kłosowski (<strong>my</strong>, <strong>autor</strong>)."
+          - "Ta polityka wyjaśnia, co dzieje się z informacjami, które wpisujesz do aplikacji. Dotyczy każdej wersji aplikacji, niezależnie od tego, skąd została zainstalowana."
+      - id: collection
+        label: "zbieranie"
+        heading: "Jakie dane zbieramy: żadnych"
+        body:
+          - "Nie zbieramy, nie otrzymujemy, nie przechowujemy, nie sprzedajemy ani nie udostępniamy żadnych danych osobowych. Aplikacja nie ma kont użytkowników, analityki, raportowania awarii, reklam ani żadnego śledzenia i nie zawiera bibliotek firm trzecich, które by to robiły."
+          - "Aplikacja nie ma uprawnienia Androida do internetu (<code>android.permission.INTERNET</code>), więc nie może łączyć się z internetem ani z żadnym serwerem, naszym ani cudzym. Nawet czcionki są wbudowane w aplikację, a nie pobierane."
+      - id: storage
+        label: "na-telefonie"
+        heading: "Dane zapisane na Twoim telefonie"
+        body:
+          - "Wszystko, co wpiszesz, jest zapisywane w bazie danych w prywatnej pamięci aplikacji na Twoim telefonie:"
+          - list:
+              - "pojazdy (marka, model, rok, numer rejestracyjny, VIN i Twoje notatki)"
+              - "wpisy serwisowe, części, przypomnienia o przeglądach, stany licznika i wydatki"
+              - "Twoje ustawienia, np. jednostki, format daty, motyw, język i godzina powiadomień"
+          - "Te dane nigdy nie są wysyłane do żadnej usługi w chmurze ani udostępniane nam lub komukolwiek innemu. Inne aplikacje nie mogą ich odczytać."
+      - id: backups
+        label: "kopie"
+        heading: "Kopie zapasowe: eksport i import"
+        body:
+          - "Możesz wyeksportować swoje samochody do pliku kopii zapasowej. Plik powstaje na Twoim telefonie, a Ty decydujesz, gdzie trafi, korzystając z menu udostępniania Androida: możesz go na przykład zapisać w plikach, wysłać sobie albo umieścić na swoim dysku w chmurze. Aplikacja nigdy sama nigdzie nie wysyła kopii. Po udostępnieniu pliku zajmuje się nim wybrana przez Ciebie aplikacja lub usługa, na jej własnych zasadach."
+          - "Import odczytuje plik kopii, który wybierzesz na telefonie. Nic nie jest pobierane z internetu."
+          - "Niezależnie od tego, jeśli masz włączoną kopię zapasową Androida, system może dołączyć dane aplikacji do kopii przechowywanej na Twoim koncie Google albo przenieść je przy zmianie telefonu. To funkcja telefonu, którą sterujesz w jego ustawieniach; nie mamy do niej dostępu."
+      - id: camera
+        label: "aparat"
+        heading: "Aparat: skanowanie dowodu rejestracyjnego"
+        body:
+          - "Dodając samochód, możesz zeskanować kod z dowodu rejestracyjnego zamiast wpisywać dane ręcznie. Za pierwszym razem aplikacja poprosi o dostęp do aparatu. Możesz odmówić i wpisać dane samodzielnie; cała reszta działa bez aparatu."
+          - "Kod jest odczytywany na Twoim telefonie. Żadne zdjęcie nie jest zapisywane i nic nie jest nigdzie wysyłane. Kod zawiera też imię i nazwisko właściciela, numer PESEL lub REGON oraz adres: aplikacja je pomija i wypełnia tylko markę, model, rok, numer rejestracyjny i VIN, które sprawdzasz przed zapisaniem."
+      - id: notifications
+        label: "powiadomienia"
+        heading: "Powiadomienia"
+        body:
+          - "Przypomnienia o przeglądach i opcjonalne codzienne podsumowanie to lokalne powiadomienia. Planuje je i wyświetla sam telefon; żadne dane nie opuszczają telefonu, aby je utworzyć, i nie jest używana żadna usługa powiadomień push. Aplikacja prosi o zgodę na wyświetlanie powiadomień, a uruchamia się po restarcie telefonu tylko po to, by ponownie zaplanować Twoje przypomnienia."
+      - id: permissions
+        label: "uprawnienia"
+        heading: "Uprawnienia, z których korzysta aplikacja"
+        body:
+          - list:
+              - "<strong>Aparat</strong> (opcjonalnie): do skanowania dowodu rejestracyjnego, jak opisano wyżej."
+              - "<strong>Powiadomienia</strong>: do wyświetlania przypomnień o przeglądach."
+              - "<strong>Uruchamianie przy starcie</strong>: do ponownego zaplanowania przypomnień po restarcie telefonu."
+          - "Aplikacja nie prosi o dostęp do internetu, lokalizacji, kontaktów, mikrofonu ani Twoich zdjęć i plików. Pliki kopii są otwierane i zapisywane wyłącznie przez systemowy wybór plików i menu udostępniania Androida, gdzie to Ty wybierasz plik."
+      - id: control
+        label: "twoje-dane"
+        heading: "Kontrola nad Twoimi danymi"
+        body:
+          - "Twoje dane nie opuszczają telefonu, chyba że je wyeksportujesz, więc przez cały czas masz nad nimi kontrolę. Każdy wpis możesz w aplikacji edytować lub usunąć."
+          - "Aby usunąć wszystko, użyj <strong>Ustawienia → Wyczyść pamięć podręczną</strong>, co trwale usuwa wszystkie pojazdy, wpisy serwisowe, części i przypomnienia (preferencje wyświetlania zostają), albo odinstaluj aplikację, co usuwa wszystkie jej dane. Wyeksportowane pliki kopii zostają tam, gdzie zostały zapisane lub wysłane; usuń je w tamtym miejscu."
+          - "Nie przechowujemy żadnych danych o Tobie, więc nie mamy czego udostępnić, poprawić, przekazać ani usunąć na żądanie. Jeśli masz pytania w tej sprawie, napisz do nas."
+      - id: children
+        label: "dzieci"
+        heading: "Dzieci"
+        body:
+          - "Aplikacja nie jest skierowana do dzieci. Nie zbiera danych od nikogo, w tym od dzieci."
+      - id: changes
+        label: "zmiany"
+        heading: "Zmiany tej polityki"
+        body:
+          - "Jeśli przyszła wersja aplikacji będzie inaczej obchodzić się z danymi, ta strona zostanie zaktualizowana przed wydaniem tej wersji, a data na górze się zmieni."
+      - id: contact
+        label: "kontakt"
+        heading: "Kontakt"
+        body:
+          - "Pytania o tę politykę lub aplikację: <a href=\"mailto:adrian@devoops.pl\">adrian@devoops.pl</a>."
+          - "Ta polityka jest też dostępna <a href=\"../\" hreflang=\"en\" lang=\"en\">po angielsku (in English)</a>."
