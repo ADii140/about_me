@@ -58,7 +58,7 @@
 
   <div class="body policy">
 
-    <section class="hero">
+    <div class="hero">
       <div>
         <p class="kicker">{{ page.kicker }}</p>
         <h1>{{ page.headline | safe }}</h1>
@@ -67,7 +67,7 @@
         <p class="lede">{{ page.lede | safe }}</p>
         <p class="updated">{{ page.updated_label }}: <time datetime="{{ page.updated }}">{{ page.updated }}</time></p>
       </div>
-    </section>
+    </div>
 
     {%- for section in page.sections %}
     <section id="{{ section.id }}" class="band">

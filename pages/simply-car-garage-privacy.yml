@@ -44,6 +44,7 @@ pages:
               - "vehicles (make, model, year, licence plate, VIN and your notes)"
               - "service records, parts, maintenance reminders, odometer readings and expenses"
               - "your settings, such as units, date format, theme, language and notification time"
+              - "a history of changes: when you add, edit or delete an entry, the app keeps a record of it with a copy of the values before and after the change"
           - "This data is never uploaded to any cloud service and never shared with us or with third parties. Other apps cannot read it."
       - id: backups
         label: "backups"
@@ -77,7 +78,8 @@ pages:
         heading: "Your control over your data"
         body:
           - "Because your data never leaves your phone unless you export it, you are in control of it at all times. You can edit or delete any entry in the app."
-          - "To delete everything, use <strong>Settings → Clear Cache</strong>, which permanently deletes all vehicles, service records, parts and reminders (your display preferences are kept), or uninstall the app, which removes all of its data. Backup files you exported stay wherever you saved or sent them; delete them there."
+          - "<strong>Settings → Clear Cache</strong> permanently deletes all vehicles, service records, parts and reminders; your display preferences and the history of changes are kept, and that history includes copies of the deleted entries."
+          - "To delete everything, including the history of changes, uninstall the app or clear its storage in Android's settings (<strong>Settings → Apps → SCG → Storage → Clear storage</strong>; the names vary by phone). Backup files you exported stay wherever you saved or sent them; delete them there."
           - "We hold no data about you, so there is nothing for us to access, correct, hand over or delete on request. If you have a question about this, contact us below."
       - id: children
         label: "children"
@@ -130,6 +132,7 @@ pages:
               - "pojazdy (marka, model, rok, numer rejestracyjny, VIN i Twoje notatki)"
               - "wpisy serwisowe, części, przypomnienia o przeglądach, stany licznika i wydatki"
               - "Twoje ustawienia, np. jednostki, format daty, motyw, język i godzina powiadomień"
+              - "historia zmian: gdy dodajesz, edytujesz lub usuwasz wpis, aplikacja zapisuje to razem z kopią wartości sprzed zmiany i po niej"
           - "Te dane nigdy nie są wysyłane do żadnej usługi w chmurze ani udostępniane nam lub komukolwiek innemu. Inne aplikacje nie mogą ich odczytać."
       - id: backups
         label: "kopie"
@@ -163,7 +166,8 @@ pages:
         heading: "Kontrola nad Twoimi danymi"
         body:
           - "Twoje dane nie opuszczają telefonu, chyba że je wyeksportujesz, więc przez cały czas masz nad nimi kontrolę. Każdy wpis możesz w aplikacji edytować lub usunąć."
-          - "Aby usunąć wszystko, użyj <strong>Ustawienia → Wyczyść pamięć podręczną</strong>, co trwale usuwa wszystkie pojazdy, wpisy serwisowe, części i przypomnienia (preferencje wyświetlania zostają), albo odinstaluj aplikację, co usuwa wszystkie jej dane. Wyeksportowane pliki kopii zostają tam, gdzie zostały zapisane lub wysłane; usuń je w tamtym miejscu."
+          - "<strong>Ustawienia → Wyczyść pamięć podręczną</strong> trwale usuwa wszystkie pojazdy, wpisy serwisowe, części i przypomnienia; preferencje wyświetlania i historia zmian zostają, a ta historia zawiera kopie usuniętych wpisów."
+          - "Aby usunąć wszystko, łącznie z historią zmian, odinstaluj aplikację albo wyczyść jej pamięć w ustawieniach Androida (<strong>Ustawienia → Aplikacje → SCG → Pamięć → Wyczyść dane</strong>; nazwy różnią się w zależności od telefonu). Wyeksportowane pliki kopii zostają tam, gdzie zostały zapisane lub wysłane; usuń je w tamtym miejscu."
           - "Nie przechowujemy żadnych danych o Tobie, więc nie mamy czego udostępnić, poprawić, przekazać ani usunąć na żądanie. Jeśli masz pytania w tej sprawie, napisz do nas."
       - id: children
         label: "dzieci"

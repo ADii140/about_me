@@ -42,8 +42,10 @@ If the site lives at `username.github.io/repo-name`, set `base_url: "/repo-name/
 `pages/*.yml` holds documents that live at their own URL and are not linked from the home
 page, such as app privacy policies. Each file has `site_url`, `updated` and a list of `pages`,
 one per language; each page sets its `lang`, `path` (relative to the site root, ending in `/`),
-`label` (shown in the language switch), and its copy: `title`, `description`, `kicker`,
-`headline`, `lede`, `updated_label`, `home_label` and `sections` (`id`, `label`, `heading`,
+`label` (shown in the language switch), and its copy: `app` (the app's name, used in the
+`<title>`), `title`, `description`, `kicker`,
+`headline`, `lede`, `updated_label`, `home_label`, optional `theme_label` (the theme button's
+accessible name) and `sections` (`id`, `label`, `heading`,
 `body`: paragraphs, or `{list: [...]}` for a bulleted list; inline HTML is allowed).
 
 | URL | Source |
