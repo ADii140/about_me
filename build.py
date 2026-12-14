@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render templates/about.html with content.yml into docs/ for GitHub Pages."""
 
-import yaml, os, shutil, filecmp, sys, logging
+import yaml, os, shutil, filecmp, sys, logging, glob
 from jinja2 import Environment, FileSystemLoader
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s", stream=sys.stdout)
@@ -14,6 +14,7 @@ def main():
 
     prepare_docs()
     build_pages(html)
+    build_policy_pages(content_file_names=["content.yml"], page_files=sorted(glob.glob("pages/*.yml")))
 
 def prepare_html(content_file_names):
     """Render templates/about.html with content.yml into docs/ for GitHub Pages."""
@@ -76,6 +77,36 @@ def build_pages(html):
         f.write(html)
     
     sync_static(filecmp.dircmp("static", "docs/static"))
+
+def build_policy_pages(content_file_names, page_files):
+    """Render each entry of every pages/*.yml with templates/policy.html to docs/<path>index.html.
+
+    A file holds one document in several languages; each language links to the others.
+    """
+    site = {}
+    for content_file_name in content_file_names:
+        with open(content_file_name, "r") as f:
+            site.update(yaml.safe_load(f))
+
+    env = Environment(loader=FileSystemLoader("templates"))
+    template = env.get_template("policy.html")
+    for page_file in page_files:
+        with open(page_file, "r") as f:
+            doc = yaml.safe_load(f)
+        alternates = [{"lang": p["lang"], "label": p["label"], "path": p["path"]} for p in doc["pages"]]
+        for page in doc["pages"]:
+            path = page["path"].strip("/")
+            # Relative, so the pages work on the custom domain and on username.github.io/repo-name alike.
+            base_url = "../" * (path.count("/") + 1)
+            html = template.render(
+                site=site["site"], me=site.get("me", {}), site_url=doc["site_url"], base_url=base_url,
+                page={**page, "updated": str(doc["updated"]), "alternates": alternates},
+            )
+            out_dir = os.path.join("docs", path)
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, "index.html"), "w") as f:
+                f.write(html)
+            logger.info(f"Rendered {page_file} ({page['lang']}) to {out_dir}/index.html")
 
 if __name__ == "__main__":
     main()

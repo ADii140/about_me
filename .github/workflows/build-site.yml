@@ -6,6 +6,7 @@ on:
     paths:
       - content.yml
       - articles.yml
+      - pages/**
       - templates/**
       - static/**
       - build.py

@@ -6,9 +6,12 @@ lately, and how to reach you.
 
 ```text
 content.yml              all the copy — edit this, not the template
-templates/about.html     the Jinja2 template (styling inline in <head>)
+templates/about.html     the Jinja2 template for the home page
+templates/_theme.html    the shared styling and theme script, included by every page
+templates/policy.html    the template for standalone documents (privacy policies)
+pages/*.yml              standalone documents, one file per document, one entry per language
 static/styles.css        Nocturne design tokens (type, spacing, radii)
-build.py                 renders content.yml -> docs/index.html
+build.py                 renders content.yml -> docs/index.html, pages/*.yml -> docs/<path>/
 .github/workflows/       CI: rebuilds docs/ on every PR to main
 ```
 
@@ -25,7 +28,7 @@ Output lands in `docs/` (`index.html`, `static/`, `.nojekyll`).
 
 Commit `docs/` and set GitHub Pages to **Deploy from a branch → main → /docs**.
 
-Every PR into `main` that touches `content.yml`, `templates/`, `static/`, `build.py`, or
+Every PR into `main` that touches `content.yml`, `articles.yml`, `pages/`, `templates/`, `static/`, `build.py`, or
 `requirements.txt` runs [`.github/workflows/build-site.yml`](.github/workflows/build-site.yml),
 which re-renders the site and pushes the updated `docs/` straight onto the PR branch. So in
 practice: edit `content.yml`, open a PR, review the generated diff, merge — that merge is what
@@ -33,6 +36,23 @@ publishes.
 
 If the site lives at `username.github.io/repo-name`, set `base_url: "/repo-name/"` in
 `content.yml` so `static/styles.css` resolves.
+
+## Standalone pages
+
+`pages/*.yml` holds documents that live at their own URL and are not linked from the home
+page, such as app privacy policies. Each file has `site_url`, `updated` and a list of `pages`,
+one per language; each page sets its `lang`, `path` (relative to the site root, ending in `/`),
+`label` (shown in the language switch), and its copy: `app` (the app's name, used in the
+`<title>`), `title`, `description`, `kicker`,
+`headline`, `lede`, `updated_label`, `home_label`, optional `theme_label` (the theme button's
+accessible name) and `sections` (`id`, `label`, `heading`,
+`body`: paragraphs, or `{list: [...]}` for a bulleted list; inline HTML is allowed).
+
+| URL | Source |
+| --- | --- |
+| <https://me.devoops.pl/simply-car-garage/privacy/> (EN) and [`/pl/`](https://me.devoops.pl/simply-car-garage/privacy/pl/) (PL) | `pages/simply-car-garage-privacy.yml` |
+
+These URLs are in the Simply Car Garage Play listing and the app: never change a `path`.
 
 ## Template contract
 

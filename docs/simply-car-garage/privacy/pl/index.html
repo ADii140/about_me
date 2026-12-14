@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polityka prywatności — Simply Car Garage</title>
+<meta name="description" content="Polityka prywatności Simply Car Garage, aplikacji na Androida, która przechowuje wszystkie dane na telefonie i nigdy nie łączy się z internetem.">
+<link rel="alternate" hreflang="en" href="https://me.devoops.pl/simply-car-garage/privacy/">
+<link rel="alternate" hreflang="pl" href="https://me.devoops.pl/simply-car-garage/privacy/pl/">
+<link rel="canonical" href="https://me.devoops.pl/simply-car-garage/privacy/pl/">
+<link rel="stylesheet" href="../../../static/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // Runs before paint so a stored theme never flashes the wrong one.
+  try {
+    var t = localStorage.getItem("cyberpunk-theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<style>
+  /* Registered so --h0 can animate: one property rotates the whole rainbow. */
+  @property --h0 { syntax: "<number>"; inherits: true; initial-value: 200; }
+  @keyframes hue-drift { to { --h0: calc(var(--h0-start) + 360); } }
+  html { animation: hue-drift var(--drift) linear infinite; }
+  @media (prefers-reduced-motion: reduce) { html { animation: none; } }
+
+  /* ---- one hue offset + one chroma drive the whole eight-stop rainbow ---- */
+  :root {
+    --h0-start: 200;
+    --h0: var(--h0-start);
+    --drift: 0s;   /* seconds per full cycle; 0 = still */
+    --chroma: 0.19;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --gutter: clamp(20px, 5vw, 72px);
+    --band: clamp(40px, 6vh, 72px);
+  }
+
+  /* ---- theme: dark ---- */
+  :root {
+    --ink: #0d0f18;
+    --fg: #dfe6ef;
+    --fg-bright: #f2f6fb;
+    --fg-dim: #8b9bb0;
+    --fg-faint: #7d8794;
+    --L: 0.80;      /* one lightness for every hue, so no block sits above another */
+    --Lf: 0.26;     /* tinted fills   */
+    --Li: 0.86;     /* ink on fills   */
+    --Cf: 0.08;
+    --Ci: 0.13;
+    --Lp: 0.82;     /* sweep */
+    --Cp: 0.13;
+  }
+  /* ---- theme: light ---- */
+  :root[data-theme="light"] {
+    --ink: #eceef2;
+    --fg: #1b2029;
+    --fg-bright: #0c0f16;
+    --fg-dim: #59636f;
+    --fg-faint: #5f6874;
+    --L: 0.45;      /* light mode drops the wheel below the ground so the
+                       near-white knockout labels clear 4.5:1 on every hue */
+    --Lf: 0.93;
+    --Li: 0.38;
+    --Cf: 0.055;
+    --Ci: 0.15;
+    --Lp: 0.62;
+    --Cp: 0.17;
+  }
+
+  /* ---- the rainbow: eight hues, 45 degrees apart, one lightness ---- */
+  :root {
+    --c1: oklch(var(--L) var(--chroma) calc(var(--h0) +   0));
+    --c2: oklch(var(--L) var(--chroma) calc(var(--h0) +  45));
+    --c3: oklch(var(--L) var(--chroma) calc(var(--h0) +  90));
+    --c4: oklch(var(--L) var(--chroma) calc(var(--h0) + 135));
+    --c5: oklch(var(--L) var(--chroma) calc(var(--h0) + 180));
+    --c6: oklch(var(--L) var(--chroma) calc(var(--h0) + 225));
+    --c7: oklch(var(--L) var(--chroma) calc(var(--h0) + 270));
+    --c8: oklch(var(--L) var(--chroma) calc(var(--h0) + 315));
+    --c1-fill: oklch(var(--Lf) var(--Cf) calc(var(--h0) +   0));
+    --c4-fill: oklch(var(--Lf) var(--Cf) calc(var(--h0) + 135));
+    --c6-fill: oklch(var(--Lf) var(--Cf) calc(var(--h0) + 225));
+    --c8-fill: oklch(var(--Lf) var(--Cf) calc(var(--h0) + 315));
+    --c1-ink: oklch(var(--Li) var(--Ci) calc(var(--h0) +   0));
+    --c4-ink: oklch(var(--Li) var(--Ci) calc(var(--h0) + 135));
+    --c6-ink: oklch(var(--Li) var(--Ci) calc(var(--h0) + 225));
+    --c8-ink: oklch(var(--Li) var(--Ci) calc(var(--h0) + 315));
+    --spectrum: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--c7), var(--c8), var(--c1));
+    /* the unicorn half: a soft three-hue sweep, for washes and type only */
+    --sweep: linear-gradient(100deg,
+      oklch(var(--Lp) var(--Cp) calc(var(--h0) +   0)),
+      oklch(var(--Lp) var(--Cp) calc(var(--h0) + 110)),
+      oklch(var(--Lp) var(--Cp) calc(var(--h0) + 230)));
+  }
+
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  html, body { margin: 0; padding: 0; background: var(--ink); }
+  a { color: var(--c1); text-decoration: none; }
+  a:hover { color: var(--c1-ink); }
+  :focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+  ::selection { background: var(--c3); color: var(--ink); }
+
+  .page { position: relative; min-height: 100vh; background: var(--ink); color: var(--fg); font-family: var(--font-body); }
+  .rainbow { height: 8px; background: var(--spectrum); }
+
+  .top {
+    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-8); padding: var(--space-4) var(--gutter); font-family: var(--mono);
+    background: var(--ink); border-bottom: 2px solid transparent; border-image: var(--spectrum) 1;
+  }
+  .brand { display: flex; align-items: center; gap: var(--space-3); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-bright); }
+  .brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sweep); }
+  .brand i { font-style: normal; color: var(--fg-faint); }
+  .top nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-6); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .top nav .n { font-style: normal; }
+  .top nav a:nth-of-type(1) { color: var(--c1); }
+  .top nav a:nth-of-type(2) { color: var(--c2); }
+  .top nav a:nth-of-type(3) { color: var(--c5); }
+  .top nav a:nth-of-type(4) { color: var(--c6); }
+  .top nav a:nth-of-type(5) { color: var(--c7); }
+  .theme-btn { font: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); background: var(--sweep); border: 0; padding: 5px 10px; cursor: pointer; }
+  .theme-btn:hover { filter: brightness(1.12); }
+  .theme-btn .to-dark { display: none; }
+  :root[data-theme="light"] .theme-btn .to-dark { display: inline; }
+  :root[data-theme="light"] .theme-btn .to-light { display: none; }
+  .body { position: relative; padding: 0 var(--gutter) 120px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr); gap: clamp(24px, 5vw, 64px); align-items: end; padding: clamp(56px, 10vh, 120px) 0 var(--band); border-bottom: 2px solid transparent; border-image: var(--spectrum) 1; }
+  .kicker { margin: 0 0 var(--space-6); display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink); background: var(--c3); padding: 5px 10px; }
+  h1 { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: clamp(38px, 7vw, 88px); line-height: 0.96; letter-spacing: -0.035em; max-width: 15em; color: var(--fg-bright); }
+  h1 b { font-weight: inherit; color: var(--c1); }
+  h1 em { font-style: normal; background: var(--sweep); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-side { display: grid; gap: var(--space-8); padding-bottom: var(--space-3); }
+  .lede { margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.7; color: var(--fg-dim); text-wrap: pretty; }
+  .cta { justify-self: start; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; padding: 11px 20px; color: var(--ink); background: var(--sweep); }
+  .cta:hover { filter: brightness(1.12); }
+
+  .band { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); padding: var(--band) 0; border-bottom: 2px solid transparent; border-image: var(--spectrum) 1; }
+  .band:last-of-type { border-bottom: 0; padding-bottom: 0; }
+  .band-label { position: sticky; top: 84px; align-self: start; justify-self: start; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); padding: 5px 10px; }
+  #me .band-label { background: var(--c1); }
+  #likes .band-label { background: var(--c2); }
+  #lately .band-label { background: var(--c5); }
+  #medium .band-label { background: var(--c6); }
+  #hello .band-label { background: var(--c7); }
+
+  .story { display: grid; gap: var(--space-8); max-width: 33em; }
+  .story p { margin: 0; font-size: 16px; line-height: 1.8; color: var(--fg-dim); text-wrap: pretty; }
+  .story p:first-child { font-size: clamp(19px, 2vw, 24px); line-height: 1.45; letter-spacing: -0.012em; color: var(--fg-bright); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-3); align-content: start; font-family: var(--mono); }
+  .tags span { font-size: 12px; padding: 7px 13px; color: var(--ink); background: var(--c1); }
+  .tags span:nth-child(8n+2) { background: var(--c2); }
+  .tags span:nth-child(8n+3) { background: var(--c3); }
+  .tags span:nth-child(8n+4) { background: var(--c4); }
+  .tags span:nth-child(8n+5) { background: var(--c5); }
+  .tags span:nth-child(8n+6) { background: var(--c6); }
+  .tags span:nth-child(8n+7) { background: var(--c7); }
+  .tags span:nth-child(8n+8) { background: var(--c8); }
+
+  .cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); align-content: start; }
+  .cell { padding: var(--space-8); background: var(--c1-fill); border-left: 6px solid var(--c1); }
+  .cell-label { margin: 0 0 var(--space-4); font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c1-ink); }
+  .cell:nth-child(4n+2) { background: var(--c4-fill); border-left-color: var(--c4); }
+  .cell:nth-child(4n+2) .cell-label { color: var(--c4-ink); }
+  .cell:nth-child(4n+3) { background: var(--c6-fill); border-left-color: var(--c6); }
+  .cell:nth-child(4n+3) .cell-label { color: var(--c6-ink); }
+  .cell:nth-child(4n+4) { background: var(--c8-fill); border-left-color: var(--c8); }
+  .cell:nth-child(4n+4) .cell-label { color: var(--c8-ink); }
+  .cell p { margin: 0; font-size: 15px; line-height: 1.65; }
+  .cell .cell-link { display: inline-block; margin-top: var(--space-4); font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+
+  .posts { display: grid; max-width: 46em; }
+  .post { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-4) var(--space-8); padding: var(--space-6) 0; border-top: 2px solid var(--c1); color: var(--fg); }
+  .post:last-child { border-bottom: 2px solid var(--c8); }
+  .post:nth-child(5n+2) { border-top-color: var(--c3); }
+  .post:nth-child(5n+3) { border-top-color: var(--c4); }
+  .post:nth-child(5n+4) { border-top-color: var(--c6); }
+  .post:nth-child(5n+5) { border-top-color: var(--c7); }
+  .post-title { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.3; letter-spacing: -0.015em; color: var(--fg-bright); text-wrap: pretty; }
+  .post-blurb { margin: var(--space-3) 0 0; font-size: 14px; line-height: 1.6; color: var(--fg-dim); text-wrap: pretty; }
+  .post-meta { display: flex; gap: var(--space-4); font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-faint); white-space: nowrap; }
+  .post:hover .post-title { color: var(--c1); }
+  .post:nth-child(5n+2):hover .post-title { color: var(--c3); }
+  .post:nth-child(5n+3):hover .post-title { color: var(--c4); }
+  .post:nth-child(5n+4):hover .post-title { color: var(--c6); }
+  .post:nth-child(5n+5):hover .post-title { color: var(--c7); }
+  .posts-all { justify-self: start; margin-top: var(--space-8); font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c6); }
+  .posts-all:hover { color: var(--fg-bright); }
+
+  .hello { max-width: 34em; }
+  .say { margin: 0 0 36px; font-size: clamp(19px, 2vw, 24px); line-height: 1.45; letter-spacing: -0.012em; color: var(--fg-bright); text-wrap: pretty; }
+  .links { display: grid; font-family: var(--mono); }
+  .links a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); font-size: 14px; padding: var(--space-6) 0; border-top: 2px solid var(--c1); color: var(--fg); }
+  .links a:nth-child(3n+2) { border-top-color: var(--c4); }
+  .links a:nth-child(3n+3) { border-top-color: var(--c7); }
+  .links a:last-child { border-bottom: 2px solid var(--c7); }
+  .links a:hover { color: var(--c1); }
+  .links .k { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint); }
+
+  footer { margin-top: 72px; display: flex; justify-content: space-between; gap: var(--space-6); font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--fg-faint); }
+
+  @media (max-width: 560px) {
+    .post { grid-template-columns: 1fr; }
+  }
+
+  section { scroll-margin-top: 84px; }
+
+  @media (max-width: 760px) {
+    .hero, .band { grid-template-columns: 1fr; }
+    .band-label { position: static; }
+    h1 { font-size: clamp(32px, 10vw, 54px); }
+    .top nav { gap: 14px; }
+    .top nav .n { display: none; }
+  }
+
+  @media (max-width: 540px) {
+    .top { flex-wrap: wrap; gap: 10px; }
+    .brand { flex: 1 1 auto; }
+    .top nav { order: 3; width: 100%; justify-content: space-between; gap: 6px; font-size: 10px; letter-spacing: 0.1em; }
+    section { scroll-margin-top: 112px; }
+  }
+</style>
+<style>
+  /* Policy pages: one band per section, labels cycling through the rainbow. */
+  .band-label { background: var(--c1); }
+  .policy .band:nth-of-type(8n+2) .band-label { background: var(--c2); }
+  .policy .band:nth-of-type(8n+3) .band-label { background: var(--c3); }
+  .policy .band:nth-of-type(8n+4) .band-label { background: var(--c4); }
+  .policy .band:nth-of-type(8n+5) .band-label { background: var(--c5); }
+  .policy .band:nth-of-type(8n+6) .band-label { background: var(--c6); }
+  .policy .band:nth-of-type(8n+7) .band-label { background: var(--c7); }
+  .policy .band:nth-of-type(8n+8) .band-label { background: var(--c8); }
+  .policy .band:last-of-type { border-bottom: 0; }
+  .prose { display: grid; gap: var(--space-6); max-width: 38em; }
+  .prose h2 { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: clamp(19px, 2vw, 24px); line-height: 1.3; letter-spacing: -0.012em; color: var(--fg-bright); }
+  .prose p, .prose li { margin: 0; font-size: 16px; line-height: 1.75; color: var(--fg-dim); text-wrap: pretty; }
+  .prose ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-3); }
+  .prose li::marker { color: var(--c1); }
+  .prose strong { font-weight: 500; color: var(--fg-bright); }
+  .prose code { font-family: var(--mono); font-size: 0.88em; color: var(--fg); }
+  .prose a { border-bottom: 1px solid currentColor; }
+  .hero h1 { max-width: 12em; }
+  .updated { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-faint); }
+  .brand { color: var(--fg-bright); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="rainbow"></div>
+
+  <header class="top">
+    <a class="brand" href="../../../">adii140<i>.exe</i></a>
+    <nav>
+      <a href="../../../"><i class="n">[01] </i>start</a>
+      <a href="../../../simply-car-garage/privacy/" hreflang="en" lang="en"><i class="n">[02] </i>english</a>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Zmień motyw">
+        &lt;<span class="to-light">light</span><span class="to-dark">dark</span>&gt;
+      </button>
+    </nav>
+  </header>
+
+  <div class="body policy">
+
+    <div class="hero">
+      <div>
+        <p class="kicker">> cat simply-car-garage/prywatnosc.md</p>
+        <h1>Simply Car Garage: <em>polityka prywatności</em></h1>
+      </div>
+      <div class="hero-side">
+        <p class="lede">W skrócie: wszystko, co wpiszesz, zostaje na Twoim telefonie. Aplikacja nie ma konta, serwera ani dostępu do internetu, a jej autor nigdy nie otrzymuje Twoich danych.</p>
+        <p class="updated">Ostatnia aktualizacja: <time datetime="2026-12-13">2026-12-13</time></p>
+      </div>
+    </div>
+    <section id="overview" class="band">
+      <div class="band-label">[01] wstęp</div>
+      <div class="prose">
+        <h2>Kim jesteśmy i czego dotyczy ta polityka</h2>
+        <p>Simply Car Garage (<strong>aplikacja</strong>, identyfikator <code>io.github.adii140.scg</code>) to aplikacja na Androida do prowadzenia dokumentacji samochodów: historii serwisowej, części, przypomnień o przeglądach, stanów licznika i wydatków. To prywatny projekt, którego autorem jest Adrian Kłosowski (<strong>my</strong>, <strong>autor</strong>).</p>
+        <p>Ta polityka wyjaśnia, co dzieje się z informacjami, które wpisujesz do aplikacji. Dotyczy każdej wersji aplikacji, niezależnie od tego, skąd została zainstalowana.</p>
+      </div>
+    </section>
+    <section id="collection" class="band">
+      <div class="band-label">[02] zbieranie</div>
+      <div class="prose">
+        <h2>Jakie dane zbieramy: żadnych</h2>
+        <p>Nie zbieramy, nie otrzymujemy, nie przechowujemy, nie sprzedajemy ani nie udostępniamy żadnych danych osobowych. Aplikacja nie ma kont użytkowników, analityki, raportowania awarii, reklam ani żadnego śledzenia i nie zawiera bibliotek firm trzecich, które by to robiły.</p>
+        <p>Aplikacja nie ma uprawnienia Androida do internetu (<code>android.permission.INTERNET</code>), więc nie może łączyć się z internetem ani z żadnym serwerem, naszym ani cudzym. Nawet czcionki są wbudowane w aplikację, a nie pobierane.</p>
+      </div>
+    </section>
+    <section id="storage" class="band">
+      <div class="band-label">[03] na-telefonie</div>
+      <div class="prose">
+        <h2>Dane zapisane na Twoim telefonie</h2>
+        <p>Wszystko, co wpiszesz, jest zapisywane w bazie danych w prywatnej pamięci aplikacji na Twoim telefonie:</p>
+        <ul>
+          <li>pojazdy (marka, model, rok, numer rejestracyjny, VIN i Twoje notatki)</li>
+          <li>wpisy serwisowe, części, przypomnienia o przeglądach, stany licznika i wydatki</li>
+          <li>Twoje ustawienia, np. jednostki, format daty, motyw, język i godzina powiadomień</li>
+          <li>historia zmian: gdy dodajesz, edytujesz lub usuwasz wpis, aplikacja zapisuje to razem z kopią wartości sprzed zmiany i po niej</li>
+        </ul>
+        <p>Te dane nigdy nie są wysyłane do żadnej usługi w chmurze ani udostępniane nam lub komukolwiek innemu. Inne aplikacje nie mogą ich odczytać.</p>
+      </div>
+    </section>
+    <section id="backups" class="band">
+      <div class="band-label">[04] kopie</div>
+      <div class="prose">
+        <h2>Kopie zapasowe: eksport i import</h2>
+        <p>Możesz wyeksportować swoje samochody do pliku kopii zapasowej. Plik powstaje na Twoim telefonie, a Ty decydujesz, gdzie trafi, korzystając z menu udostępniania Androida: możesz go na przykład zapisać w plikach, wysłać sobie albo umieścić na swoim dysku w chmurze. Aplikacja nigdy sama nigdzie nie wysyła kopii. Po udostępnieniu pliku zajmuje się nim wybrana przez Ciebie aplikacja lub usługa, na jej własnych zasadach.</p>
+        <p>Import odczytuje plik kopii, który wybierzesz na telefonie. Nic nie jest pobierane z internetu.</p>
+        <p>Niezależnie od tego, jeśli masz włączoną kopię zapasową Androida, system może dołączyć dane aplikacji do kopii przechowywanej na Twoim koncie Google albo przenieść je przy zmianie telefonu. To funkcja telefonu, którą sterujesz w jego ustawieniach; nie mamy do niej dostępu.</p>
+      </div>
+    </section>
+    <section id="camera" class="band">
+      <div class="band-label">[05] aparat</div>
+      <div class="prose">
+        <h2>Aparat: skanowanie dowodu rejestracyjnego</h2>
+        <p>Dodając samochód, możesz zeskanować kod z dowodu rejestracyjnego zamiast wpisywać dane ręcznie. Za pierwszym razem aplikacja poprosi o dostęp do aparatu. Możesz odmówić i wpisać dane samodzielnie; cała reszta działa bez aparatu.</p>
+        <p>Kod jest odczytywany na Twoim telefonie. Żadne zdjęcie nie jest zapisywane i nic nie jest nigdzie wysyłane. Kod zawiera też imię i nazwisko właściciela, numer PESEL lub REGON oraz adres: aplikacja je pomija i wypełnia tylko markę, model, rok, numer rejestracyjny i VIN, które sprawdzasz przed zapisaniem.</p>
+      </div>
+    </section>
+    <section id="notifications" class="band">
+      <div class="band-label">[06] powiadomienia</div>
+      <div class="prose">
+        <h2>Powiadomienia</h2>
+        <p>Przypomnienia o przeglądach i opcjonalne codzienne podsumowanie to lokalne powiadomienia. Planuje je i wyświetla sam telefon; żadne dane nie opuszczają telefonu, aby je utworzyć, i nie jest używana żadna usługa powiadomień push. Aplikacja prosi o zgodę na wyświetlanie powiadomień, a uruchamia się po restarcie telefonu tylko po to, by ponownie zaplanować Twoje przypomnienia.</p>
+      </div>
+    </section>
+    <section id="permissions" class="band">
+      <div class="band-label">[07] uprawnienia</div>
+      <div class="prose">
+        <h2>Uprawnienia, z których korzysta aplikacja</h2>
+        <ul>
+          <li><strong>Aparat</strong> (opcjonalnie): do skanowania dowodu rejestracyjnego, jak opisano wyżej.</li>
+          <li><strong>Powiadomienia</strong>: do wyświetlania przypomnień o przeglądach.</li>
+          <li><strong>Uruchamianie przy starcie</strong>: do ponownego zaplanowania przypomnień po restarcie telefonu.</li>
+        </ul>
+        <p>Aplikacja nie prosi o dostęp do internetu, lokalizacji, kontaktów, mikrofonu ani Twoich zdjęć i plików. Pliki kopii są otwierane i zapisywane wyłącznie przez systemowy wybór plików i menu udostępniania Androida, gdzie to Ty wybierasz plik.</p>
+      </div>
+    </section>
+    <section id="control" class="band">
+      <div class="band-label">[08] twoje-dane</div>
+      <div class="prose">
+        <h2>Kontrola nad Twoimi danymi</h2>
+        <p>Twoje dane nie opuszczają telefonu, chyba że je wyeksportujesz, więc przez cały czas masz nad nimi kontrolę. Każdy wpis możesz w aplikacji edytować lub usunąć.</p>
+        <p><strong>Ustawienia → Wyczyść pamięć podręczną</strong> trwale usuwa wszystkie pojazdy, wpisy serwisowe, części, przypomnienia, stany licznika i wydatki. Zostają Twoje ustawienia (jednostki, format daty, motyw, język i powiadomienia) oraz historia zmian, a ta historia zawiera kopie usuniętych wpisów.</p>
+        <p>Aby usunąć wszystko, łącznie z historią zmian, odinstaluj aplikację albo wyczyść jej pamięć w ustawieniach Androida (<strong>Ustawienia → Aplikacje → SCG → Pamięć → Wyczyść dane</strong>; nazwy różnią się w zależności od telefonu). Wyeksportowane pliki kopii zostają tam, gdzie zostały zapisane lub wysłane; usuń je w tamtym miejscu.</p>
+        <p>Nie przechowujemy żadnych danych o Tobie, więc nie mamy czego udostępnić, poprawić, przekazać ani usunąć na żądanie. Jeśli masz pytania w tej sprawie, napisz do nas.</p>
+      </div>
+    </section>
+    <section id="children" class="band">
+      <div class="band-label">[09] dzieci</div>
+      <div class="prose">
+        <h2>Dzieci</h2>
+        <p>Aplikacja nie jest skierowana do dzieci. Nie zbiera danych od nikogo, w tym od dzieci.</p>
+      </div>
+    </section>
+    <section id="changes" class="band">
+      <div class="band-label">[10] zmiany</div>
+      <div class="prose">
+        <h2>Zmiany tej polityki</h2>
+        <p>Jeśli przyszła wersja aplikacji będzie inaczej obchodzić się z danymi, ta strona zostanie zaktualizowana przed wydaniem tej wersji, a data na górze się zmieni.</p>
+      </div>
+    </section>
+    <section id="contact" class="band">
+      <div class="band-label">[11] kontakt</div>
+      <div class="prose">
+        <h2>Kontakt</h2>
+        <p>Pytania o tę politykę lub aplikację: <a href="mailto:adrian@devoops.pl">adrian@devoops.pl</a>.</p>
+        <p>Ta polityka jest też dostępna <a href="../" hreflang="en" lang="en">po angielsku (in English)</a>.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; <span id="year">2026</span> adii140</span><span>static // hand-tuned // no trackers, no cookies</span>
+    </footer>
+
+  </div>
+</div>
+<script>
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var root = document.documentElement;
+    var next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try { localStorage.setItem("cyberpunk-theme", next); } catch (e) {}
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
