@@ -78,7 +78,7 @@ pages:
         heading: "Your control over your data"
         body:
           - "Because your data never leaves your phone unless you export it, you are in control of it at all times. You can edit or delete any entry in the app."
-          - "<strong>Settings → Clear Cache</strong> permanently deletes all vehicles, service records, parts and reminders; your display preferences and the history of changes are kept, and that history includes copies of the deleted entries."
+          - "<strong>Settings → Clear Cache</strong> permanently deletes all vehicles, service records, parts, reminders, odometer readings and expenses. It keeps your settings (units, date format, theme, language and notifications) and the history of changes, and that history includes copies of the deleted entries."
           - "To delete everything, including the history of changes, uninstall the app or clear its storage in Android's settings (<strong>Settings → Apps → SCG → Storage → Clear storage</strong>; the names vary by phone). Backup files you exported stay wherever you saved or sent them; delete them there."
           - "We hold no data about you, so there is nothing for us to access, correct, hand over or delete on request. If you have a question about this, contact us below."
       - id: children
@@ -166,7 +166,7 @@ pages:
         heading: "Kontrola nad Twoimi danymi"
         body:
           - "Twoje dane nie opuszczają telefonu, chyba że je wyeksportujesz, więc przez cały czas masz nad nimi kontrolę. Każdy wpis możesz w aplikacji edytować lub usunąć."
-          - "<strong>Ustawienia → Wyczyść pamięć podręczną</strong> trwale usuwa wszystkie pojazdy, wpisy serwisowe, części i przypomnienia; preferencje wyświetlania i historia zmian zostają, a ta historia zawiera kopie usuniętych wpisów."
+          - "<strong>Ustawienia → Wyczyść pamięć podręczną</strong> trwale usuwa wszystkie pojazdy, wpisy serwisowe, części, przypomnienia, stany licznika i wydatki. Zostają Twoje ustawienia (jednostki, format daty, motyw, język i powiadomienia) oraz historia zmian, a ta historia zawiera kopie usuniętych wpisów."
           - "Aby usunąć wszystko, łącznie z historią zmian, odinstaluj aplikację albo wyczyść jej pamięć w ustawieniach Androida (<strong>Ustawienia → Aplikacje → SCG → Pamięć → Wyczyść dane</strong>; nazwy różnią się w zależności od telefonu). Wyeksportowane pliki kopii zostają tam, gdzie zostały zapisane lub wysłane; usuń je w tamtym miejscu."
           - "Nie przechowujemy żadnych danych o Tobie, więc nie mamy czego udostępnić, poprawić, przekazać ani usunąć na żądanie. Jeśli masz pytania w tej sprawie, napisz do nas."
       - id: children
