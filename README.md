@@ -64,7 +64,7 @@ download band (button, version, release date, size, SHA-256) before the sections
 by the page's `download` copy (`label`, `heading`, `button`, `version_label`,
 `released_label`, `size_label`, `note`, `pending`). `noindex: true` keeps a page out of
 search engines. The release file holds `version`, `released`, `apk_url`, `sha256` and
-`size_bytes`; while `version` is empty the band shows `pending` instead.
+`size_bytes`; while `version` is empty the band shows `pending` instead. Once `version` is set, `build.py` checks every field and fails the build on a bad one, so a broken release PR can't be merged green. The page's "Updated" date is the newer of the release date and the file's `updated`.
 
 `releases/simply-car-garage.yml` is written by car_helper's CI on every release: its
 `download-page` job uploads the signed APK as a release asset of this repo (tag
