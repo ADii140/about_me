@@ -93,6 +93,14 @@ def build_policy_pages(content_file_names, page_files):
     for page_file in page_files:
         with open(page_file, "r") as f:
             doc = yaml.safe_load(f)
+        # A download page names a data file with the release it offers (written by the app's CI).
+        release = None
+        if doc.get("release_file"):
+            with open(doc["release_file"], "r") as f:
+                release = yaml.safe_load(f) or {}
+            if not release.get("version"):
+                release = None
+        updated = str(release["released"]) if release else str(doc["updated"])
         alternates = [{"lang": p["lang"], "label": p["label"], "path": p["path"]} for p in doc["pages"]]
         for page in doc["pages"]:
             path = page["path"].strip("/")
@@ -100,7 +108,8 @@ def build_policy_pages(content_file_names, page_files):
             base_url = "../" * (path.count("/") + 1)
             html = template.render(
                 site=site["site"], me=site.get("me", {}), site_url=doc["site_url"], base_url=base_url,
-                page={**page, "updated": str(doc["updated"]), "alternates": alternates},
+                page={**page, "updated": updated, "alternates": alternates},
+                noindex=doc.get("noindex", False), download=doc.get("release_file") is not None, release=release,
             )
             out_dir = os.path.join("docs", path)
             os.makedirs(out_dir, exist_ok=True)

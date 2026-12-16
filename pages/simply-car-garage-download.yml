@@ -1,0 +1,113 @@
+# Download page of the Android app Simply Car Garage (ADii140/car_helper), in English and Polish.
+# Unlisted: not linked from the home page, and `noindex` keeps it out of search engines.
+# The link is shared by hand, so never move or rename a `path`.
+#
+# The release it offers (version, APK link, SHA-256, size) comes from `release_file`, which
+# car_helper's CI rewrites on every release. The APK itself is a release asset of this repo
+# (tag scg-vX.Y.Z), never a file in git. The copy below is edited here, by hand.
+
+site_url: "https://me.devoops.pl/"
+updated: "2026-12-16"
+noindex: true
+release_file: "releases/simply-car-garage.yml"
+
+pages:
+  - lang: en
+    label: "english"
+    path: "simply-car-garage/download/"
+    app: "Simply Car Garage"
+    title: "Download"
+    description: "Download the Android app Simply Car Garage and install it on your phone."
+    home_label: "home"
+    theme_label: "Switch theme"
+    kicker: "> get simply-car-garage.apk"
+    headline: "Simply Car Garage: <em>download</em>"
+    lede: "The Android app for your cars' service history, reminders, odometer and expenses. It isn't on Google Play yet, so it installs from this page."
+    updated_label: "Updated"
+    download:
+      label: "download"
+      heading: "Latest version"
+      button: "Download"
+      version_label: "Version"
+      released_label: "Released"
+      size_label: "Size"
+      note: "Needs Android 7.0 or newer on a 64-bit phone (almost every phone sold since 2017). To check the file, compare its SHA-256 in a checksum app with the one above: they must be the same."
+      pending: "No version is available here yet. Check back after the next release."
+    sections:
+      - id: install
+        label: "install"
+        heading: "How to install"
+        body:
+          - list:
+              - "Open this page on the phone and tap <strong>Download</strong>. If the browser warns that the file might be harmful, choose <strong>Download anyway</strong>."
+              - "Open the downloaded file, from the browser's download notification or from <strong>Files → Downloads</strong>."
+              - "Android says that, for your security, your phone can't install unknown apps from this source. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>. This is asked only once for that app (the browser or Files)."
+              - "If Google Play Protect asks about an unknown app, tap <strong>More details → Install anyway</strong>. The app has no internet access and sends nothing anywhere."
+              - "Open <strong>SCG</strong> from the app list. That short name is Simply Car Garage."
+      - id: update
+        label: "update"
+        heading: "Updating"
+        body:
+          - "Come back to this page, download the new version and install it the same way. It installs over the old one and keeps all your data."
+      - id: reinstall
+        label: "once"
+        heading: "Installed version 0.0.15 or older? Reinstall once"
+        body:
+          - "Versions up to 0.0.15 were signed with a different key, so Android refuses to install a newer version over them (it says the app wasn't installed or conflicts with an existing one). Uninstall SCG first, then install the new version from this page."
+          - "Uninstalling deletes everything entered in the old version, and the app can't move it to the new one yet, so it has to be entered again."
+          - "This is needed only once. Every later version installs over this one."
+      - id: privacy
+        label: "privacy"
+        heading: "Privacy"
+        body:
+          - "Everything you enter stays on your phone. See the <a href=\"../privacy/\">privacy policy</a>."
+
+  - lang: pl
+    label: "polski"
+    path: "simply-car-garage/download/pl/"
+    app: "Simply Car Garage"
+    title: "Pobierz"
+    description: "Pobierz aplikację Simply Car Garage na Androida i zainstaluj ją na telefonie."
+    home_label: "start"
+    theme_label: "Zmień motyw"
+    kicker: "> get simply-car-garage.apk"
+    headline: "Simply Car Garage: <em>pobierz</em>"
+    lede: "Aplikacja na Androida do historii serwisowej, przypomnień, przebiegu i wydatków na Twoje samochody. Nie ma jej jeszcze w Google Play, więc instaluje się ją z tej strony."
+    updated_label: "Zaktualizowano"
+    download:
+      label: "pobierz"
+      heading: "Najnowsza wersja"
+      button: "Pobierz"
+      version_label: "Wersja"
+      released_label: "Wydano"
+      size_label: "Rozmiar"
+      note: "Wymaga Androida 7.0 lub nowszego na 64-bitowym telefonie (prawie każdy telefon sprzedany od 2017 roku). Aby sprawdzić plik, porównaj jego SHA-256 w aplikacji do sum kontrolnych z podanym wyżej: muszą być takie same."
+      pending: "Nie ma tu jeszcze żadnej wersji. Zajrzyj po następnym wydaniu."
+    sections:
+      - id: install
+        label: "instalacja"
+        heading: "Jak zainstalować"
+        body:
+          - list:
+              - "Otwórz tę stronę na telefonie i stuknij <strong>Pobierz</strong>. Jeśli przeglądarka ostrzeże, że plik może być szkodliwy, wybierz <strong>Pobierz mimo to</strong>."
+              - "Otwórz pobrany plik z powiadomienia przeglądarki albo z <strong>Pliki → Pobrane</strong>."
+              - "Android napisze, że ze względów bezpieczeństwa telefon nie może instalować nieznanych aplikacji z tego źródła. Stuknij <strong>Ustawienia</strong>, włącz <strong>Zezwalaj z tego źródła</strong>, wróć i stuknij <strong>Zainstaluj</strong>. To pytanie pojawia się tylko raz dla danej aplikacji (przeglądarki lub Plików)."
+              - "Jeśli Google Play Protect zapyta o nieznaną aplikację, stuknij <strong>Więcej szczegółów → Zainstaluj mimo to</strong>. Aplikacja nie ma dostępu do internetu i niczego nigdzie nie wysyła."
+              - "Otwórz <strong>SCG</strong> z listy aplikacji. To skrócona nazwa Simply Car Garage."
+      - id: update
+        label: "aktualizacja"
+        heading: "Aktualizacja"
+        body:
+          - "Wróć na tę stronę, pobierz nową wersję i zainstaluj ją tak samo. Instaluje się na starej i zachowuje wszystkie dane."
+      - id: reinstall
+        label: "jednorazowo"
+        heading: "Masz wersję 0.0.15 lub starszą? Zainstaluj ponownie, jeden raz"
+        body:
+          - "Wersje do 0.0.15 były podpisane innym kluczem, więc Android nie zainstaluje na nich nowszej wersji (napisze, że aplikacja nie została zainstalowana albo jest w konflikcie z istniejącą). Najpierw odinstaluj SCG, potem zainstaluj nową wersję z tej strony."
+          - "Odinstalowanie usuwa wszystko, co wpisano w starej wersji, a aplikacja nie potrafi jeszcze przenieść tych danych do nowej, więc trzeba je wpisać ponownie."
+          - "Wystarczy zrobić to raz. Każda kolejna wersja zainstaluje się na tej."
+      - id: privacy
+        label: "prywatność"
+        heading: "Prywatność"
+        body:
+          - "Wszystko, co wpiszesz, zostaje na Twoim telefonie. Zobacz <a href=\"../../privacy/pl/\">politykę prywatności</a>."

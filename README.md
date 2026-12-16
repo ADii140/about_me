@@ -10,6 +10,7 @@ templates/about.html     the Jinja2 template for the home page
 templates/_theme.html    the shared styling and theme script, included by every page
 templates/policy.html    the template for standalone documents (privacy policies)
 pages/*.yml              standalone documents, one file per document, one entry per language
+releases/*.yml           the app release a download page offers; written by the app's CI, not by hand
 static/styles.css        Nocturne design tokens (type, spacing, radii)
 build.py                 renders content.yml -> docs/index.html, pages/*.yml -> docs/<path>/
 .github/workflows/       CI: rebuilds docs/ on every PR to main
@@ -28,7 +29,7 @@ Output lands in `docs/` (`index.html`, `static/`, `.nojekyll`).
 
 Commit `docs/` and set GitHub Pages to **Deploy from a branch → main → /docs**.
 
-Every PR into `main` that touches `content.yml`, `articles.yml`, `pages/`, `templates/`, `static/`, `build.py`, or
+Every PR into `main` that touches `content.yml`, `articles.yml`, `pages/`, `releases/`, `templates/`, `static/`, `build.py`, or
 `requirements.txt` runs [`.github/workflows/build-site.yml`](.github/workflows/build-site.yml),
 which re-renders the site and pushes the updated `docs/` straight onto the PR branch. So in
 practice: edit `content.yml`, open a PR, review the generated diff, merge — that merge is what
@@ -51,8 +52,27 @@ accessible name) and `sections` (`id`, `label`, `heading`,
 | URL | Source |
 | --- | --- |
 | <https://me.devoops.pl/simply-car-garage/privacy/> (EN) and [`/pl/`](https://me.devoops.pl/simply-car-garage/privacy/pl/) (PL) | `pages/simply-car-garage-privacy.yml` |
+| <https://me.devoops.pl/simply-car-garage/download/> (EN) and [`/pl/`](https://me.devoops.pl/simply-car-garage/download/pl/) (PL) | `pages/simply-car-garage-download.yml` + `releases/simply-car-garage.yml` |
 
-These URLs are in the Simply Car Garage Play listing and the app: never change a `path`.
+The privacy URLs are in the Simply Car Garage Play listing and the app, and the download link is
+shared by hand: never change a `path`.
+
+## Download pages
+
+A `pages/*.yml` file with `release_file` is a download page: the same template adds a
+download band (button, version, release date, size, SHA-256) before the sections, labelled
+by the page's `download` copy (`label`, `heading`, `button`, `version_label`,
+`released_label`, `size_label`, `note`, `pending`). `noindex: true` keeps a page out of
+search engines. The release file holds `version`, `released`, `apk_url`, `sha256` and
+`size_bytes`; while `version` is empty the band shows `pending` instead.
+
+`releases/simply-car-garage.yml` is written by car_helper's CI on every release: its
+`download-page` job uploads the signed APK as a release asset of this repo (tag
+`scg-vX.Y.Z`, as `simply-car-garage-X.Y.Z.apk` and as `simply-car-garage.apk`), then opens a
+PR here that rewrites the file; this repo's build then renders the page into that PR, and
+merging it publishes the new version. The APK never goes into git. The fixed-name asset
+makes <https://github.com/ADii140/about_me/releases/latest/download/simply-car-garage.apk>
+always the newest APK, as long as every release in this repo is an app release.
 
 ## Template contract
 

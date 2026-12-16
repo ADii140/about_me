@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }} — {{ page.app }}</title>
 <meta name="description" content="{{ page.description }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
 {%- for alt in page.alternates %}
 <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ site_url }}{{ alt.path }}">
 {%- endfor %}
@@ -36,6 +39,15 @@
   .hero h1 { max-width: 12em; }
   .updated { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-faint); }
   .brand { color: var(--fg-bright); }
+{%- if download %}
+  /* Download pages: the button and the file's facts. */
+  .prose .dl-btn { justify-self: start; display: inline-block; padding: var(--space-3) var(--space-6); font-family: var(--mono); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink); background: var(--c1); border: 0; }
+  .prose .dl-btn:hover { filter: brightness(1.1); }
+  .prose dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); font-size: 15px; }
+  .prose dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-faint); padding-top: 3px; }
+  .prose dd { margin: 0; color: var(--fg-dim); }
+  .prose dd code { overflow-wrap: anywhere; word-break: break-all; }
+{%- endif %}
 </style>
 </head>
 <body>
@@ -69,9 +81,30 @@
       </div>
     </div>
 
+    {%- if download %}
+    <section id="download" class="band">
+      <div class="band-label">[01] {{ page.download.label }}</div>
+      <div class="prose">
+        <h2>{{ page.download.heading }}</h2>
+        {%- if release %}
+        <a class="dl-btn" href="{{ release.apk_url }}">{{ page.download.button }} {{ release.version }}</a>
+        <dl>
+          <dt>{{ page.download.version_label }}</dt><dd><code>{{ release.version }}</code></dd>
+          <dt>{{ page.download.released_label }}</dt><dd><time datetime="{{ release.released }}">{{ release.released }}</time></dd>
+          <dt>{{ page.download.size_label }}</dt><dd>{{ '%.1f' | format(release.size_bytes / 1048576) }} MB</dd>
+          <dt>SHA-256</dt><dd><code>{{ release.sha256 }}</code></dd>
+        </dl>
+        <p>{{ page.download.note | safe }}</p>
+        {%- else %}
+        <p>{{ page.download.pending | safe }}</p>
+        {%- endif %}
+      </div>
+    </section>
+    {%- endif %}
+
     {%- for section in page.sections %}
     <section id="{{ section.id }}" class="band">
-      <div class="band-label">[{{ '%02d' | format(loop.index) }}] {{ section.label }}</div>
+      <div class="band-label">[{{ '%02d' | format(loop.index + (1 if download else 0)) }}] {{ section.label }}</div>
       <div class="prose">
         <h2>{{ section.heading }}</h2>
         {%- for block in section.body %}
