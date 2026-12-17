@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render templates/about.html with content.yml into docs/ for GitHub Pages."""
 
-import yaml, os, shutil, filecmp, sys, logging, glob
+import yaml, os, re, shutil, filecmp, sys, logging, glob
 from jinja2 import Environment, FileSystemLoader
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s", stream=sys.stdout)
@@ -93,6 +93,11 @@ def build_policy_pages(content_file_names, page_files):
     for page_file in page_files:
         with open(page_file, "r") as f:
             doc = yaml.safe_load(f)
+        # A download page names a data file with the release it offers (written by the app's CI).
+        download = bool(doc.get("release_file"))
+        release = load_release(doc["release_file"]) if download else None
+        # Both are ISO dates: show whichever changed last, the release or the copy.
+        updated = max(str(release["released"]), str(doc["updated"])) if release else str(doc["updated"])
         alternates = [{"lang": p["lang"], "label": p["label"], "path": p["path"]} for p in doc["pages"]]
         for page in doc["pages"]:
             path = page["path"].strip("/")
@@ -100,13 +105,39 @@ def build_policy_pages(content_file_names, page_files):
             base_url = "../" * (path.count("/") + 1)
             html = template.render(
                 site=site["site"], me=site.get("me", {}), site_url=doc["site_url"], base_url=base_url,
-                page={**page, "updated": str(doc["updated"]), "alternates": alternates},
+                page={**page, "updated": updated, "alternates": alternates},
+                noindex=doc.get("noindex", False), download=download, release=release,
             )
             out_dir = os.path.join("docs", path)
             os.makedirs(out_dir, exist_ok=True)
             with open(os.path.join(out_dir, "index.html"), "w") as f:
                 f.write(html)
             logger.info(f"Rendered {page_file} ({page['lang']}) to {out_dir}/index.html")
+
+def load_release(release_file):
+    """Read a download page's release file; None while its `version` is empty.
+
+    car_helper's CI writes this file, so a release PR with a broken one fails the build
+    here instead of publishing a broken Download button.
+    """
+    with open(release_file, "r") as f:
+        release = yaml.safe_load(f) or {}
+    if not release.get("version"):
+        return None
+    problems = []
+    if not re.fullmatch(r"\d+\.\d+\.\d+", str(release["version"])):
+        problems.append(f"version {release['version']!r} is not MAJOR.MINOR.PATCH")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(release.get("released", ""))):
+        problems.append("released is not a YYYY-MM-DD date")
+    if not str(release.get("apk_url", "")).startswith("https://"):
+        problems.append("apk_url is not an https:// URL")
+    if not re.fullmatch(r"[0-9a-f]{64}", str(release.get("sha256", ""))):
+        problems.append("sha256 is not 64 lowercase hex digits")
+    if not isinstance(release.get("size_bytes"), int) or release["size_bytes"] <= 0:
+        problems.append("size_bytes is not a positive integer")
+    if problems:
+        sys.exit(f"{release_file}: " + "; ".join(problems))
+    return release
 
 if __name__ == "__main__":
     main()
