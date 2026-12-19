@@ -21,7 +21,7 @@ me:
   name: "Adrian"
   kicker: "> ssh adrian@krakow — connected"
   headline: "I'm Adrian. I keep systems <em>boring</em> so the interesting parts stay interesting."
-  lede: "Off the clock I'm somewhere outside, somewhere in Azeroth, or rewriting the same Python script for the fourth time because version three offended me."
+  lede: "Off the clock I'm somewhere outside, somewhere in Azeroth, or sending the same task back to an agent for the fourth time because version three offended me."
   actions:
     - { label: "ping me", href: "#hello" }
 
@@ -43,7 +43,7 @@ likes:
 lately_heading: "now.feed"
 lately:
   - { label: "reading", text: "Dune. God Emperor did nothing wrong." }
-  - { label: "learning", text: "Python, properly this time — building small things I can actually put on the internet." }
+  - { label: "learning", text: "Running a small crew of AI agents (a concierge, a reviewer, an advisor, each named after a video-game character) and teaching them when to ask for help instead of guessing." }
   - label: "building"
     text: "Plan Visualizer — drop in a terraform plan as JSON and see what it changes: counts per action, before/after per attribute, tag-only noise collapsed, a Markdown summary for the PR. It all runs in your browser tab; the plan is never uploaded or stored."
     href: "https://plan.devoops.pl"
