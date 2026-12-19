@@ -1,5 +1,5 @@
 # Download page of the Android app Simply Car Garage (ADii140/car_helper), in English and Polish.
-# Unlisted: not linked from the home page, and `noindex` keeps it out of search engines.
+# Linked from now.feed on the home page; `noindex` keeps it out of search engines.
 # The link is shared by hand, so never move or rename a `path`.
 #
 # The release it offers (version, APK link, SHA-256, size) comes from `release_file`, which
