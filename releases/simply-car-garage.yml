@@ -1,8 +1,8 @@
 # The Simply Car Garage release that /simply-car-garage/download/ offers.
 # Written by car_helper's CI (the `download-page` job) on every release, in a PR to main:
 # do not edit by hand. Empty `version` means no signed release yet, and the page says so.
-version: ""
-released: ""
-apk_url: ""
-sha256: ""
-size_bytes: 0
+version: "0.1.0"
+released: "2026-12-19"
+apk_url: "https://github.com/ADii140/about_me/releases/download/scg-v0.1.0/simply-car-garage-0.1.0.apk"
+sha256: "639a337894cc65dc17e638c9d3c87a5c63aade17347ac9185cca21cd9041d709"
+size_bytes: 26094193
