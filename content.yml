@@ -48,6 +48,10 @@ lately:
     text: "Plan Visualizer — drop in a terraform plan as JSON and see what it changes: counts per action, before/after per attribute, tag-only noise collapsed, a Markdown summary for the PR. It all runs in your browser tab; the plan is never uploaded or stored."
     href: "https://plan.devoops.pl"
     link_label: "plan.devoops.pl"
+  - label: "building"
+    text: "Simply Car Garage — an Android app for your cars' service history, reminders, odometer and expenses. Not on Google Play yet, so it installs straight from the download page."
+    href: "https://me.devoops.pl/simply-car-garage/download/"
+    link_label: "me.devoops.pl/simply-car-garage/download"
   - { label: "gaming", text: "Silksong: Sea of Sorrow is out, so Hornet's back on the menu. WoW is still the constant; everything else is what I play between patches." }
 
 hello_heading: "ping()"
