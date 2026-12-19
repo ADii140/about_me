@@ -41,7 +41,7 @@ If the site lives at `username.github.io/repo-name`, set `base_url: "/repo-name/
 ## Standalone pages
 
 `pages/*.yml` holds documents that live at their own URL and are not linked from the home
-page, such as app privacy policies. Each file has `site_url`, `updated` and a list of `pages`,
+page, such as app privacy policies (the download page is the exception: it is linked from now.feed). Each file has `site_url`, `updated` and a list of `pages`,
 one per language; each page sets its `lang`, `path` (relative to the site root, ending in `/`),
 `label` (shown in the language switch), and its copy: `app` (the app's name, used in the
 `<title>`), `title`, `description`, `kicker`,
