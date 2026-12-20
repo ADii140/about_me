@@ -52,6 +52,7 @@ lately:
     text: "Simply Car Garage — an Android app for your cars' service history, reminders, odometer and expenses. Not on Google Play yet, so it installs straight from the download page."
     href: "https://me.devoops.pl/simply-car-garage/download/"
     link_label: "me.devoops.pl/simply-car-garage/download"
+  - { label: "building", text: "repo-factory — open one GitHub issue, get a configured, scaffolded repository: Terraform and a GitHub App do the rest, with one approval as the only gate." }
   - { label: "gaming", text: "Silksong: Sea of Sorrow is out, so Hornet's back on the menu. WoW is still the constant; everything else is what I play between patches." }
 
 hello_heading: "ping()"
