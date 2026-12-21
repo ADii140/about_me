@@ -2,64 +2,68 @@ site:
   title: "Adrian Kłosowski @devoops.pl"                          # add your surname if you want the site to be findable by name
   description: "SRE by trade, generalist by temperament. Kraków, Poland."
   lang: en
-  handle: "adii140"                        # shown in the header and footer
-  footer_note: "static // hand-tuned // no trackers, no cookies"
-  accent: "#62e8e0"                        # cyan — keep, or swap for anything that reads well on black
-  accent_2: "#ff4a9e"                      # magenta
+  handle: "adii140"                        # shown in the header and footer of the policy pages
+  footer_note: "static · no trackers, no cookies"
 
 # Empty = user page (username.github.io) or custom domain.
 base_url: ""
 
-nav:
-  - { label: "[01] whoami", href: "#me" }
-  - { label: "[02] likes", href: "#likes" }
-  - { label: "[03] uptime", href: "#lately" }
-  - { label: "[04] medium", href: "#medium" }
-  - { label: "[05] ping", href: "#hello" }
+# Panel names, in order: they label the section indicator on the right edge.
+panels: ["hello", "work", "projects", "writing", "about"]
 
 me:
-  name: "Adrian"
-  kicker: "> ssh adrian@krakow — connected"
-  headline: "I'm Adrian. I keep systems <em>boring</em> so the interesting parts stay interesting."
-  lede: "Off the clock I'm somewhere outside, somewhere in Azeroth, or sending the same task back to an agent for the fourth time because version three offended me."
-  actions:
-    - { label: "ping me", href: "#hello" }
+  name: "Adrian Kłosowski"
+  kicker: "adrian kłosowski — sre"
+  headline: "I keep systems boring."
+  lede: "So the interesting parts stay interesting."
+  scroll_cue: "scroll"
+  tags: ["site_reliability", "azure", "terraform", "kraków / CET", "restoration_shaman"]
 
-story_heading: "bio.log"
-story:
-  - "I was the kid who took things apart to see whether they'd go back together, and who was quietly more interested in the taking-apart. That never really changed — I just found an industry that pays for it."
-  - "The route here wasn't planned. Nearly a decade of engineering at one company, then a jump into cloud and reliability work at another, and somewhere in the middle the realisation that the part I actually loved was removing the reason a problem existed rather than fixing the problem again. That's the whole job description, more or less: notice the thing everyone has quietly accepted as normal, and refuse to accept it."
-  - "I'm a generalist by instinct: I'd rather borrow an idea from an unrelated field than perfect one I already know. Ask me about error budgets, why most alerts are noise, what twenty years of Warcraft patch notes teach you about changing a system people depend on, or the economics of a virtual auction house. I'll take any of those for an hour."
+work:
+  kicker: "what i do"
+  statement: "I lead a small SRE team: Azure, automation and reliability."
+  points: ["fewer surprises", "fewer pages", "less manual work"]
 
-likes_heading: "likes[]"
-likes:
-  - "books — Ziemiański first, then everything that followed"
-  - "Rise Against, loud, ideally live"
-  - "kayaks, bikes, volleyball, skiing — just let me stay moving"
-  - "games — World of Warcraft, Restoration Shaman forever"
-  - "optimising an in-game economy for gold I will never spend"
-  - "\"it depends\" — my most-used and least-helpful phrase"
+projects:
+  heading: "Things I've built"
+  hint: "scroll →"
+  label: "Projects"
+  items:
+    - name: "Plan Visualizer"
+      status: "live"
+      state: live
+      text: "Drop in a terraform plan, see what it changes. Runs in your browser."
+      href: "https://plan.devoops.pl"
+    - name: "Simply Car Garage"
+      status: "android beta"
+      state: live
+      text: "Service history, reminders and expenses for your cars."
+      href: "/simply-car-garage/download/"
+    - name: "repo-factory"
+      status: "in progress"
+      state: wip
+      text: "Open one GitHub issue, get a configured, scaffolded repository."
+  more: { label: "More on GitHub →", href: "https://github.com/ADii140" }
 
-lately_heading: "now.feed"
-lately:
-  - { label: "reading", text: "Dune. God Emperor did nothing wrong." }
-  - { label: "learning", text: "Running a small crew of AI agents (a concierge, a reviewer, an advisor, each named after a video-game character) and teaching them when to ask for help instead of guessing." }
-  - label: "building"
-    text: "Plan Visualizer — drop in a terraform plan as JSON and see what it changes: counts per action, before/after per attribute, tag-only noise collapsed, a Markdown summary for the PR. It all runs in your browser tab; the plan is never uploaded or stored."
-    href: "https://plan.devoops.pl"
-    link_label: "plan.devoops.pl"
-  - label: "building"
-    text: "Simply Car Garage — an Android app for your cars' service history, reminders, odometer and expenses. Not on Google Play yet, so it installs straight from the download page."
-    href: "https://me.devoops.pl/simply-car-garage/download/"
-    link_label: "me.devoops.pl/simply-car-garage/download"
-  - { label: "building", text: "repo-factory — open one GitHub issue, get a configured, scaffolded repository: Terraform and a GitHub App do the rest, with one approval as the only gate." }
-  - { label: "gaming", text: "Silksong: Sea of Sorrow is out, so Hornet's back on the menu. WoW is still the constant; everything else is what I play between patches." }
+writing:
+  kicker: "writing"
+  read_label: "read"
+  earlier_label: "earlier"
 
-hello_heading: "ping()"
-hello_note: "I like getting email from strangers. If any of this overlapped with something of yours — reliability work, a good novel, or a better game than the one I'm currently playing — tell me about it."
-
-links:
-  - { label: "mail", value: "adrian@devoops.pl", href: "mailto:adrian@devoops.pl" }
-  - { label: "github", value: "@ADii140", href: "https://github.com/ADii140" }
-  - { label: "medium", value: "@a.klosowski23", href: "https://medium.com/@a.klosowski23" } 
-  - { label: "linkedin", value: "adrian kłosowski", href: "https://www.linkedin.com/in/adrian-kłosowski-5a5a4a141/" }
+about:
+  footer: "© 2026 · static · no trackers, no cookies"
+  bio: "Site reliability engineer in Kraków. Nearly a decade of engineering before that. I write about what I learn."
+  likes:
+    - "books · Ziemiański first"
+    - "Rise Against, loud"
+    - "kayak"
+    - "bike"
+    - "volleyball"
+    - "skis"
+    - "World of Warcraft"
+  # icon: key into the icon table in templates/about.html (github, linkedin, medium, email)
+  links:
+    - { icon: email, label: "Email", href: "mailto:adrian@devoops.pl" }
+    - { icon: github, label: "GitHub", href: "https://github.com/ADii140" }
+    - { icon: linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/adrian-kłosowski-5a5a4a141/" }
+    - { icon: medium, label: "Medium", href: "https://medium.com/@a.klosowski23" }

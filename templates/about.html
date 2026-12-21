@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default('en') }}" data-theme="{{ site.default_theme | default('dark') }}">
+<html lang="{{ site.lang | default('en') }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,135 +8,261 @@
 <link rel="stylesheet" href="{{ base_url }}static/styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-{% include "_theme.html" %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  /* Five full-screen panels. Each panel sets its own tokens (text, muted, faint, line, a1, a2, card, slot). */
+  :root { --mono: 'Geist Mono', ui-monospace, monospace; --gutter: clamp(20px, 6vw, 96px); }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; overflow-x: clip; background: #0c0d10; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; font-family: var(--font-body); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
+  p, h1, h2, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+
+  .panel {
+    position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; scroll-snap-align: start;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 96px var(--gutter) 80px; color: var(--text);
+  }
+  .panel.dark  { --text: #efe6d6; --muted: #c9bba3; --faint: #a89a83; --line: rgba(239,230,214,.2); --a1: #3ddc97; --a2: #e2b84a; --card: #15171c; --slot: #1d2027; }
+  .panel.sand  { --text: #0c0d10; --muted: #3a352c; --faint: #5a5244; --line: rgba(12,13,16,.18); --a1: #1f6b45; --a2: #1d48b8; --card: #f6efe2; --slot: #dccdb1; }
+  .panel.navy  { --text: #f3ecdf; --muted: #d3dbf0; --faint: #b3c0e3; --line: rgba(243,236,223,.25); --a1: #f0c75e; --a2: #7ee2b0; --card: rgba(6,22,48,.55); --slot: #1a4466; }
+
+  #hello { background:
+    radial-gradient(ellipse 60% 55% at 90% 5%, rgba(47,91,214,.40), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 5% 100%, rgba(61,220,151,.20), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 55% 60%, rgba(226,184,74,.08), transparent 70%), #0c0d10; }
+  #work { background: radial-gradient(ellipse 45% 50% at 100% 0%, rgba(226,184,74,.35), transparent 70%), linear-gradient(#efe4cf, #e6d6b9); }
+  #projects { background:
+    radial-gradient(ellipse 45% 45% at 0% 0%, rgba(61,220,151,.22), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 100% 100%, rgba(240,199,94,.20), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 40% 60%, rgba(47,91,214,.30), transparent 70%),
+    linear-gradient(160deg, #10285a, #123a6e, #0e3c48); }
+  #writing { background: radial-gradient(ellipse 45% 45% at 100% 0%, rgba(31,107,69,.12), transparent 70%), radial-gradient(ellipse 45% 45% at 0% 100%, rgba(226,184,74,.22), transparent 70%), #f3ebdc; }
+  #about { background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(226,184,74,.16), transparent 70%), radial-gradient(ellipse 40% 40% at 100% 0%, rgba(61,220,151,.10), transparent 70%), #0c0d10; }
+
+  .kicker, .mtag, .count, .scroll, .hint, .status, .meta, .more-link { font-family: var(--mono); }
+  .kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--a1); margin-bottom: 28px; }
+  .count { position: absolute; left: var(--gutter); bottom: 28px; font-size: 11px; color: var(--faint); letter-spacing: .08em; }
+  .mtag { display: inline-block; font-size: 12px; padding: 6px 12px; border: 1px solid var(--line); color: var(--muted); }
+
+  /* 1 Hello */
+  h1 { font-weight: 500; font-size: clamp(44px, 9vw, 128px); line-height: .98; letter-spacing: -.04em; max-width: 9em; }
+  .lede { margin-top: 28px; font-size: clamp(18px, 2vw, 24px); color: var(--muted); }
+  .scroll { position: absolute; left: var(--gutter); bottom: 64px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+  .scroll::after { content: ""; display: block; width: 1px; height: 36px; margin-top: 10px; background: var(--faint); }
+  @media (prefers-reduced-motion: no-preference) { .scroll::after { animation: cue 2.4s ease-in-out infinite; transform-origin: top; } }
+  @keyframes cue { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+  .floats { position: absolute; right: var(--gutter); top: 0; bottom: 0; width: 34%; pointer-events: none; }
+  .floats .mtag { position: absolute; background: rgba(12,13,16,.5); }
+  .floats .mtag:nth-child(1) { top: 24%; right: 18%; }
+  .floats .mtag:nth-child(2) { top: 36%; right: 52%; }
+  .floats .mtag:nth-child(3) { top: 47%; right: 8%; }
+  .floats .mtag:nth-child(4) { top: 62%; right: 40%; }
+  .floats .mtag:nth-child(5) { top: 74%; right: 4%; }
+
+  /* 2 Work */
+  .statement { font-weight: 500; font-size: clamp(30px, 4.6vw, 68px); line-height: 1.08; letter-spacing: -.03em; max-width: 17em; position: relative; }
+  .points { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px 36px; font-family: var(--mono); font-size: 14px; color: var(--muted); position: relative; }
+  .points li::before { content: "› "; color: var(--a1); }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 40%; stroke: #0c0d10; stroke-opacity: .22; fill: none; }
+
+  /* 3 Projects */
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  h2.title { font-weight: 500; font-size: clamp(30px, 4vw, 56px); letter-spacing: -.03em; }
+  .hint { font-size: 12px; color: var(--faint); }
+  .row { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px var(--gutter) 24px; margin: 0 calc(var(--gutter) * -1); scroll-padding-left: var(--gutter);
+    mask-image: linear-gradient(to right, #000 80%, transparent); -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+    scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  .row:focus-visible { outline: 2px solid var(--a1); outline-offset: -2px; }
+  .proj { flex: 0 0 min(440px, 82vw); scroll-snap-align: start; display: block; background: var(--card); border: 1px solid var(--line); padding: 16px 16px 24px; }
+  .proj:first-child { border-color: var(--a1); box-shadow: 0 0 0 1px var(--a1), 0 0 48px rgba(240,199,94,.25); }
+  a.proj:hover { border-color: var(--a1); }
+  .shot { aspect-ratio: 16 / 10; background: var(--slot); border: 1px solid var(--line); margin-bottom: 20px; position: relative; overflow: hidden; }
+  .shot::before { content: ""; position: absolute; inset: 14% 10%; border: 1px solid var(--line); background: linear-gradient(var(--line), var(--line)) 0 22% / 100% 1px no-repeat; }
+  .status { font-size: 11px; color: var(--a2); }
+  .status.wip { color: var(--muted); }
+  .proj h3 { margin: 10px 0 8px; font-weight: 500; font-size: 24px; letter-spacing: -.02em; }
+  .proj p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .proj.more { flex-basis: min(280px, 70vw); display: flex; align-items: center; justify-content: center; background: transparent; font-family: var(--mono); font-size: 15px; color: var(--a1); }
+  .proj.more:hover { background: var(--card); }
+
+  /* 4 Writing */
+  .write { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .latest h2 { font-weight: 500; font-size: clamp(34px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+  .latest .sub { margin-top: 24px; font-size: 18px; color: var(--muted); max-width: 30em; }
+  .read { display: inline-block; margin-top: 28px; font-family: var(--mono); font-size: 13px; color: var(--a1); border-bottom: 1px solid currentColor; }
+  .earlier .label { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+  .earlier a { display: block; padding: 14px 0; border-top: 1px solid var(--line); }
+  .earlier a:hover .t { color: var(--a1); }
+  .meta { display: block; font-size: 11px; color: var(--faint); margin-bottom: 4px; }
+  .earlier .t { font-size: 16px; line-height: 1.35; }
+  .more-link { display: inline-block; margin-top: 24px; font-size: 13px; color: var(--a1); }
+
+  /* 5 About */
+  #about { align-items: center; text-align: center; }
+  .photo { width: 120px; height: 120px; border-radius: 50%; background: var(--slot); border: 2px solid var(--a1); box-shadow: 0 0 40px rgba(61,220,151,.35); overflow: hidden; }
+  .photo svg { width: 100%; height: 100%; fill: #3a3f4a; }
+  .name { margin-top: 28px; font-weight: 500; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -.03em; }
+  .bio { margin-top: 14px; max-width: 28em; font-size: 18px; line-height: 1.5; color: var(--muted); }
+  .likes { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 40em; }
+  .social { margin-top: 36px; display: flex; gap: 12px; justify-content: center; }
+  .social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); color: var(--text); }
+  .social a:hover { border-color: var(--a1); color: var(--a1); }
+  .social svg { width: 20px; height: 20px; fill: currentColor; }
+  .social svg [fill="none"] { stroke: currentColor; stroke-width: 1.6; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 28px; font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  #about .count { z-index: 1; }
+
+  /* Section indicator */
+  .dots { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 10; display: grid; gap: 14px; justify-items: end; --i-text: #efe6d6; --i-line: rgba(239,230,214,.5); --i-acc: #3ddc97; }
+  .dots a { display: flex; align-items: center; gap: 10px; height: 16px; font-family: var(--mono); font-size: 11px; color: var(--i-text); }
+  .dots span { display: none; }
+  .dots a::after { content: ""; display: block; width: 14px; height: 2px; background: var(--i-line); transition: width .2s; }
+  .dots a.on span { display: inline; }
+  .dots a.on::after { width: 32px; background: var(--i-acc); }
+  .dots a.on { color: var(--i-acc); }
+  @media (prefers-reduced-motion: reduce) { .dots a::after { transition: none; } }
+
+  @media (max-width: 900px) {
+    .floats { position: static; width: auto; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+    .floats .mtag { position: static; }
+    .write { grid-template-columns: 1fr; align-items: start; }
+  }
+  @media (max-width: 760px) {
+    html { scroll-snap-type: y proximity; }
+    .panel { padding: 72px 24px 72px; --gutter: 24px; }
+    .dots { right: 8px; gap: 10px; }
+    .dots a span { display: none !important; }
+    .dots a::after { width: 10px; }
+    .dots a.on::after { width: 20px; }
+    .scroll { display: none; }
+    .head { flex-direction: column; gap: 8px; }
+  }
+</style>
 </head>
 <body>
-<div class="page">
+{%- set icons = {
+  "email": '<rect x="3" y="5" width="18" height="14" fill="none"/><path d="M3 7l9 6.5L21 7" fill="none"/>',
+  "github": '<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
+  "linkedin": '<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>',
+  "medium": '<path d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z"/>'
+} %}
+{%- set articles = (medium.articles if medium else [])[:5] %}
+{%- set total = 5 %}
 
-  <div class="rainbow"></div>
+<nav class="dots" aria-label="Sections">
+  {%- for name in panels %}
+  <a href="#{{ name }}"{% if loop.first %} class="on"{% endif %}><span>{{ name }}</span></a>
+  {%- endfor %}
+</nav>
 
-  <header class="top">
-    <span class="brand">{{ site.handle | default('your_name') }}<i>.exe</i></span>
-    <nav>
-      {%- for item in nav %}
-      {%- set parts = item.label.split('] ') %}
-      <a href="{{ item.href }}">{% if parts | length > 1 %}<i class="n">{{ parts[0] }}] </i>{{ parts[1:] | join('] ') }}{% else %}{{ item.label }}{% endif %}</a>
+<main>
+  <section class="panel dark" id="hello" aria-label="{{ panels[0] }}">
+    <p class="kicker">{{ me.kicker }}</p>
+    <h1>{{ me.headline }}</h1>
+    <p class="lede">{{ me.lede }}</p>
+    <div class="floats">
+      {%- for tag in me.tags %}<span class="mtag">{{ tag }}</span>{% endfor %}
+    </div>
+    <span class="scroll">{{ me.scroll_cue }}</span>
+    <span class="count">01 / 05</span>
+  </section>
+
+  <section class="panel sand" id="work" aria-label="{{ panels[1] }}">
+    <svg class="floor" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      {%- for y in [0, 8, 22, 45, 80, 130, 200, 300, 399] %}<line x1="0" y1="{{ y }}" x2="1440" y2="{{ y }}"/>{% endfor %}
+      {%- for i in range(-14, 15) %}<line x1="{{ 720 + i * 14 }}" y1="0" x2="{{ 720 + i * 150 }}" y2="400"/>{% endfor %}
+    </svg>
+    <p class="kicker">{{ work.kicker }}</p>
+    <p class="statement">{{ work.statement }}</p>
+    <ul class="points">
+      {%- for point in work.points %}<li>{{ point }}</li>{% endfor %}
+    </ul>
+    <span class="count">02 / 05</span>
+  </section>
+
+  <section class="panel navy" id="projects" aria-label="{{ panels[2] }}">
+    <div class="head">
+      <h2 class="title">{{ projects.heading }}</h2>
+      <span class="hint">{{ projects.hint }}</span>
+    </div>
+    <div class="row" tabindex="0" role="region" aria-label="{{ projects.label }}">
+      {%- for item in projects["items"] %}
+      {%- set status_mark = '○' if item.state == 'wip' else '●' %}
+      {%- if item.href %}<a class="proj" href="{{ item.href }}"{% if item.href.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{% else %}<div class="proj">{% endif %}
+        <div class="shot" aria-hidden="true"></div>
+        <span class="status{% if item.state == 'wip' %} wip{% endif %}">{{ status_mark }} {{ item.status }}</span>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.text }}</p>
+      {% if item.href %}</a>{% else %}</div>{% endif %}
       {%- endfor %}
-      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch theme">
-        &lt;<span class="to-light">light</span><span class="to-dark">dark</span>&gt;
-      </button>
-    </nav>
-  </header>
+      <a class="proj more" href="{{ projects.more.href }}" target="_blank" rel="noopener">{{ projects.more.label }}</a>
+    </div>
+    <span class="count">03 / 05</span>
+  </section>
 
-  <div class="body">
-
-    <section class="hero">
-      <div>
-        <p class="kicker">{{ me.kicker | default('> init // hello') }}</p>
-        {# <b> paints a word in c1, <em> knocks it out on a c4 block #}
-        <h1>{{ me.headline | safe }}</h1>
+  <section class="panel sand" id="writing" aria-label="{{ panels[3] }}">
+    <p class="kicker">{{ writing.kicker }}</p>
+    {%- if articles %}
+    <div class="write">
+      <div class="latest">
+        <h2>{{ articles[0].title }}</h2>
+        {%- if articles[0].blurb %}<p class="sub">{{ articles[0].blurb }}</p>{% endif %}
+        <a class="read" href="{{ articles[0].href }}" target="_blank" rel="noopener">{{ writing.read_label }}{% if articles[0].read_time %} · {{ articles[0].read_time }}{% endif %} →</a>
       </div>
-      <div class="hero-side">
-        {%- if me.lede %}<p class="lede">{{ me.lede }}</p>{% endif %}
-        {%- for action in me.actions %}
-        <a href="{{ action.href }}" class="cta">{{ action.label }}</a>
+      <div class="earlier">
+        <p class="label">{{ writing.earlier_label }}</p>
+        {%- for article in articles[1:] %}
+        <a href="{{ article.href }}" target="_blank" rel="noopener">
+          {%- if article.date %}<span class="meta">{{ article.date }}</span>{% endif %}
+          <span class="t">{{ article.title }}</span>
+        </a>
         {%- endfor %}
-      </div>
-    </section>
-
-    {%- if story %}
-    <section id="me" class="band">
-      <div class="band-label">[01] {{ story_heading | default('bio.log') }}</div>
-      <div class="story">
-        {%- for paragraph in story %}
-        <p>{{ paragraph }}</p>
-        {%- endfor %}
-      </div>
-    </section>
-    {%- endif %}
-
-    {%- if likes %}
-    <section id="likes" class="band">
-      <div class="band-label">[02] {{ likes_heading | default('likes[]') }}</div>
-      <div class="tags">
-        {%- for like in likes %}
-        <span>{{ like }}</span>
-        {%- endfor %}
-      </div>
-    </section>
-    {%- endif %}
-
-    {%- if lately %}
-    <section id="lately" class="band">
-      <div class="band-label">[03] {{ lately_heading | default('now.feed') }}</div>
-      <div class="cells">
-        {%- for entry in lately %}
-        <div class="cell">
-          <p class="cell-label">{{ entry.label }}</p>
-          <p>{{ entry.text }}</p>
-          {%- if entry.href %}
-          <a class="cell-link" href="{{ entry.href }}" target="_blank" rel="noopener">{{ entry.link_label | default(entry.href) }} &rarr;</a>
-          {%- endif %}
-        </div>
-        {%- endfor %}
-      </div>
-    </section>
-    {%- endif %}
-
-    {%- if medium and medium.articles %}
-    <section id="medium" class="band">
-      <div class="band-label">[04] {{ medium.heading | default('medium.feed') }}</div>
-      <div>
-        <div class="posts">
-          {%- for article in medium.articles[:5] %}
-          <a class="post" href="{{ article.href }}" target="_blank" rel="noopener">
-            <div>
-              <p class="post-title">{{ article.title }}</p>
-              {%- if article.blurb %}<p class="post-blurb">{{ article.blurb }}</p>{% endif %}
-            </div>
-            <div class="post-meta">
-              {%- if article.date %}<span>{{ article.date }}</span>{% endif %}
-              {%- if article.read_time %}<span>{{ article.read_time }}</span>{% endif %}
-            </div>
-          </a>
-          {%- endfor %}
-        </div>
         {%- if medium.profile and medium.profile.href %}
-        <a class="posts-all" href="{{ medium.profile.href }}" target="_blank" rel="noopener">{{ medium.profile.label | default('read everything on medium') }} &rarr;</a>
+        <a class="more-link" href="{{ medium.profile.href }}" target="_blank" rel="noopener" style="border:0;padding:0">{{ medium.profile.label | default('all on medium') }} →</a>
         {%- endif %}
       </div>
-    </section>
+    </div>
     {%- endif %}
+    <span class="count">04 / 05</span>
+  </section>
 
-    {%- if links %}
-    <section id="hello" class="band">
-      <div class="band-label">[05] {{ hello_heading | default('ping()') }}</div>
-      <div class="hello">
-        {%- if hello_note %}<p class="say">{{ hello_note }}</p>{% endif %}
-        <div class="links">
-          {%- for link in links %}
-          <a href="{{ link.href }}"><span class="k">{{ link.label }}</span><span>{{ link.value }}</span></a>
-          {%- endfor %}
-        </div>
-      </div>
-    </section>
-    {%- endif %}
-
-    <footer>
-      <span>&copy; {{ year }} {{ site.handle | default(me.name) }}</span>
-      {%- if site.footer_note %}<span>{{ site.footer_note }}</span>{% endif %}
-    </footer>
-
-  </div>
-</div>
+  <section class="panel dark" id="about" aria-label="{{ panels[4] }}">
+    <div class="photo" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="46" r="20"/><path d="M20 120c0-26 18-42 40-42s40 16 40 42z"/></svg></div>
+    <h2 class="name">{{ me.name }}</h2>
+    <p class="bio">{{ about.bio }}</p>
+    <div class="likes">
+      {%- for like in about.likes %}<span class="mtag">{{ like }}</span>{% endfor %}
+    </div>
+    <div class="social">
+      {%- for link in about.links %}
+      <a href="{{ link.href }}" aria-label="{{ link.label }}"{% if not link.href.startswith('mailto:') %} target="_blank" rel="noopener"{% endif %}><svg viewBox="0 0 24 24" role="img" aria-hidden="true">{{ icons[link.icon] | safe }}</svg></a>
+      {%- endfor %}
+    </div>
+    <p class="foot">{{ about.footer }}</p>
+    <span class="count">05 / 05</span>
+  </section>
+</main>
 <script>
-  document.getElementById("theme-toggle").addEventListener("click", function () {
-    var root = document.documentElement;
-    var next = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try { localStorage.setItem("cyberpunk-theme", next); } catch (e) {}
-  });
+  // Section indicator: follow the panel in view and borrow its colours.
+  (function () {
+    var dots = document.querySelector(".dots"), links = dots.querySelectorAll("a");
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var cs = getComputedStyle(e.target);
+        dots.style.setProperty("--i-text", cs.getPropertyValue("--text"));
+        dots.style.setProperty("--i-line", cs.getPropertyValue("--faint"));
+        dots.style.setProperty("--i-acc", cs.getPropertyValue("--a1"));
+        links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { threshold: 0.55 });
+    document.querySelectorAll(".panel").forEach(function (p) { io.observe(p); });
+  })();
 </script>
 </body>
 </html>
