@@ -1,4 +1,4 @@
-# About Me — static site (cyberpunk)
+# About Me — static site
 
 Jinja2 template + Python build, output ready for GitHub Pages. A personal page,
 not a resume: an intro, a longer story, things you like, what you're into
@@ -41,7 +41,7 @@ If the site lives at `username.github.io/repo-name`, set `base_url: "/repo-name/
 ## Standalone pages
 
 `pages/*.yml` holds documents that live at their own URL and are not linked from the home
-page, such as app privacy policies (the download page is the exception: it is linked from now.feed). Each file has `site_url`, `updated` and a list of `pages`,
+page, such as app privacy policies (the download page is the exception: it is linked from the projects panel). Each file has `site_url`, `updated` and a list of `pages`,
 one per language; each page sets its `lang`, `path` (relative to the site root, ending in `/`),
 `label` (shown in the language switch), and its copy: `app` (the app's name, used in the
 `<title>`), `title`, `description`, `kicker`,
@@ -78,18 +78,15 @@ always the newest APK, as long as every release in this repo is an app release.
 
 | Variable | Shape |
 | --- | --- |
-| `site` | `title`, `description`, `lang`, `handle`, `footer_note`, `accent` (primary neon), `accent_2` (counter neon) |
-| `nav` | list of `{label, href}` |
-| `me` | `name`, `kicker`, `headline` (may contain `<em>…</em>` for the neon-glow words), `lede`, `actions` (list of `{label, href}`) |
-| `story_heading`, `story` | heading string + list of paragraphs |
-| `likes_heading`, `likes` | heading string + list of short strings (rendered as chips, alternating neon) |
-| `lately_heading`, `lately` | heading string + list of `{label, text}`, with optional `href` (+ `link_label`, defaults to the URL) rendered as a link under the text |
-| `hello_heading`, `hello_note` | heading string + a lead-in line |
-| `links` | list of `{label, value, href}` |
+| `site` | `title`, `description`, `lang`, `handle`, `footer_note` |
+| `panels` | list of 5 labels for the section indicator, in panel order (hello, work, projects, writing, about); the section ids are fixed in the template |
+| `me` | `name`, `kicker`, `headline`, `lede`, `scroll_cue`, `tags` (list of floating tags on the Hello panel) |
+| `work` | `kicker`, `statement`, `points` (list of short strings) |
+| `projects` | `heading`, `hint`, `label` (accessible name of the row), `items` (list of `{name, status, state, text, href}`; `state` is `live` or `wip`; no `href` = no link), `more` (`{label, href}` end card) |
+| `writing` | `kicker`, `read_label`, `earlier_label`; the articles come from `articles.yml` (`medium`) |
+| `about` | `bio`, `likes` (list of strings), `links` (list of `{icon, label, href}`; `icon` is `email`, `github`, `linkedin` or `medium`, defined in `templates/about.html`), `footer` (copy after the year) |
 | `base_url` | top-level key in `content.yml`, default `""` (see Publish) |
 
-`story`, `likes`, `lately` and `links` are each wrapped in `{% if %}` — drop a
-section by removing its key from `content.yml`. Recolor the whole page from
-`site.accent` / `site.accent_2`; every border, glow and chip derives from them.
+The Projects panel, the Writing panel and the social icons each render only what is listed, so drop an item by removing it from its list.
 The footer year is set client-side via a small inline script, so it's always current
 without a rebuild.

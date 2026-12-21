@@ -8,7 +8,7 @@ site:
 # Empty = user page (username.github.io) or custom domain.
 base_url: ""
 
-# Panel names, in order: they label the section indicator on the right edge.
+# Panel labels, in order (hello, work, projects, writing, about): they label the section indicator on the right edge.
 panels: ["hello", "work", "projects", "writing", "about"]
 
 me:
@@ -51,7 +51,7 @@ writing:
   earlier_label: "earlier"
 
 about:
-  footer: "© 2026 · static · no trackers, no cookies"
+  footer: "static · no trackers, no cookies"
   bio: "Site reliability engineer in Kraków. Nearly a decade of engineering before that. I write about what I learn."
   likes:
     - "books · Ziemiański first"
