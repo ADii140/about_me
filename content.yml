@@ -1,6 +1,6 @@
 site:
   title: "Adrian Kłosowski @devoops.pl"                          # add your surname if you want the site to be findable by name
-  description: "SRE by trade, generalist by temperament. Kraków, Poland."
+  description: "DevOps, automation and cloud. Kraków, Poland."
   lang: en
   handle: "adii140"                        # shown in the header and footer of the policy pages
   footer_note: "static · no trackers, no cookies"
@@ -13,16 +13,16 @@ panels: ["hello", "work", "projects", "writing", "about"]
 
 me:
   name: "Adrian Kłosowski"
-  kicker: "adrian kłosowski — sre"
+  kicker: "adrian kłosowski — devops"
   headline: "I keep systems boring."
   lede: "So the interesting parts stay interesting."
   scroll_cue: "scroll"
-  tags: ["site_reliability", "azure", "terraform", "kraków / CET", "restoration_shaman"]
+  tags: ["devops", "azure", "terraform", "kraków / CET", "restoration_shaman"]
 
 work:
   kicker: "what i do"
-  statement: "I lead a small SRE team: Azure, automation and reliability."
-  points: ["fewer surprises", "fewer pages", "less manual work"]
+  statement: "I build cloud infrastructure and automate everything around it: Azure, Terraform, pipelines."
+  points: ["everything as code", "less manual work", "boring deploys"]
 
 projects:
   heading: "Things I've built"
@@ -52,7 +52,7 @@ writing:
 
 about:
   footer: "static · no trackers, no cookies"
-  bio: "Site reliability engineer in Kraków. Nearly a decade of engineering before that. I write about what I learn."
+  bio: "DevOps and cloud engineer in Kraków. I automate infrastructure, build small tools and write about what I learn."
   likes:
     - "books · Ziemiański first"
     - "Rise Against, loud"
