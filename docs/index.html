@@ -82,6 +82,7 @@
   a.proj:hover { border-color: var(--a1); }
   .shot { aspect-ratio: 16 / 10; background: var(--slot); border: 1px solid var(--line); margin-bottom: 20px; position: relative; overflow: hidden; }
   .shot::before { content: ""; position: absolute; inset: 14% 10%; border: 1px solid var(--line); background: linear-gradient(var(--line), var(--line)) 0 22% / 100% 1px no-repeat; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .status { font-size: 11px; color: var(--a2); }
   .status.wip { color: var(--muted); }
   .proj h3 { margin: 10px 0 8px; font-weight: 500; font-size: 24px; letter-spacing: -.02em; }
@@ -181,17 +182,17 @@
       <span class="hint">scroll →</span>
     </div>
     <div class="row" tabindex="0" role="region" aria-label="Projects"><a class="proj" href="https://plan.devoops.pl" target="_blank" rel="noopener">
-        <div class="shot" aria-hidden="true"></div>
+        <div class="shot"><img src="static/img/plan-visualizer.webp" alt="Plan Visualizer showing a sample Terraform plan: one replace, two deletes, with before and after values" width="880" height="550" loading="lazy"></div>
         <span class="status">● live</span>
         <h3>Plan Visualizer</h3>
         <p>Drop in a terraform plan, see what it changes. Runs in your browser.</p>
       </a><a class="proj" href="/simply-car-garage/download/">
-        <div class="shot" aria-hidden="true"></div>
+        <div class="shot"><img src="static/img/simply-car-garage.webp" alt="Close-up of a car engine with belts and pulleys" width="880" height="550" loading="lazy"></div>
         <span class="status">● android beta</span>
         <h3>Simply Car Garage</h3>
         <p>Service history, reminders and expenses for your cars.</p>
       </a><div class="proj">
-        <div class="shot" aria-hidden="true"></div>
+        <div class="shot"><img src="static/img/repo-factory.webp" alt="Robot arms working on a car body on an assembly line" width="880" height="550" loading="lazy"></div>
         <span class="status wip">○ in progress</span>
         <h3>repo-factory</h3>
         <p>Open one GitHub issue, get a configured, scaffolded repository.</p>

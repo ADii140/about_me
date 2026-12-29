@@ -82,7 +82,7 @@ always the newest APK, as long as every release in this repo is an app release.
 | `panels` | list of 5 labels for the section indicator, in panel order (hello, work, projects, writing, about); the section ids are fixed in the template |
 | `me` | `name`, `kicker`, `headline`, `lede`, `scroll_cue`, `tags` (list of floating tags on the Hello panel) |
 | `work` | `kicker`, `statement`, `points` (list of short strings) |
-| `projects` | `heading`, `hint`, `label` (accessible name of the row), `items` (list of `{name, status, state, text, href}`; `state` is `live` or `wip`; no `href` = no link), `more` (`{label, href}` end card) |
+| `projects` | `heading`, `hint`, `label` (accessible name of the row), `items` (list of `{name, status, state, text, href, image, alt}`; `state` is `live` or `wip`; no `href` = no link; `image` is a file in `static/img/`, shown 16:10, with `alt` as its text; no `image` = empty placeholder), `more` (`{label, href}` end card) |
 | `writing` | `kicker`, `read_label`, `earlier_label`; the articles come from `articles.yml` (`medium`) |
 | `about` | `bio`, `likes` (list of strings), `links` (list of `{icon, label, href}`; `icon` is `email`, `github`, `linkedin` or `medium`, defined in `templates/about.html`), `footer` (copy after the year) |
 | `base_url` | top-level key in `content.yml`, default `""` (see Publish) |
@@ -90,3 +90,13 @@ always the newest APK, as long as every release in this repo is an app release.
 The Projects panel, the Writing panel and the social icons each render only what is listed, so drop an item by removing it from its list.
 The footer year is set client-side via a small inline script, so it's always current
 without a rebuild.
+
+## Image credits
+
+Project images are 880×550 WebP files in `static/img/`.
+
+| File | Source |
+| --- | --- |
+| `plan-visualizer.webp` | own screenshot of <https://plan.devoops.pl> with its built-in sample plan |
+| `simply-car-garage.webp` | [Chad Kirchoff on Unsplash](https://unsplash.com/photos/gray-and-black-engine-xe-e69j6-Ds), [Unsplash License](https://unsplash.com/license), cropped |
+| `repo-factory.webp` | [Lilian Do Khac on Unsplash](https://unsplash.com/photos/car-assembly-line-with-robotic-arms-and-car-body-RWwaf60fw0w), [Unsplash License](https://unsplash.com/license), cropped |
